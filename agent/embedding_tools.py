@@ -8,11 +8,15 @@ from google.genai import types
 
 from knowledge_retrieval import Chunk, build_chunks
 
+import time
+
+
 
 EMBEDDING_MODEL = "gemini-embedding-2"
 EMBEDDING_DIMENSION = 768
 
-BATCH_SIZE = 32
+BATCH_SIZE = 30
+MAX_EMBEDDINGS_PER_MINUTE = 90
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
@@ -98,20 +102,79 @@ def embed_document_batch(
     if not chunks:
         return []
 
-    texts = [
-        prepare_document_text(chunk)
+def embed_document_batch(
+    chunks: list[Chunk],
+    client: genai.Client,
+) -> list[list[float]]:
+    """
+    Embed multiple knowledge chunks in one request.
+
+    Each chunk must be wrapped in its own Content object.
+    Otherwise Gemini Embedding 2 aggregates multiple strings
+    into one embedding.
+    """
+
+    if not chunks:
+        return []
+
+    contents = [
+        types.Content(
+            parts=[
+                types.Part.from_text(
+                    text=prepare_document_text(chunk)
+                )
+            ]
+        )
         for chunk in chunks
     ]
 
     result = client.models.embed_content(
         model=EMBEDDING_MODEL,
-        contents=texts,
+        contents=contents,
         config=types.EmbedContentConfig(
             output_dimensionality=(
                 EMBEDDING_DIMENSION
             ),
         ),
     )
+
+    if not result.embeddings:
+        raise RuntimeError(
+            "Gemini returned no embeddings."
+        )
+
+    if len(result.embeddings) != len(chunks):
+        raise RuntimeError(
+            "Embedding count mismatch: "
+            f"sent {len(chunks)} chunks, "
+            f"received "
+            f"{len(result.embeddings)} embeddings."
+        )
+
+    vectors = []
+
+    for embedding in result.embeddings:
+
+        values = embedding.values
+
+        if values is None:
+            raise RuntimeError(
+                "Gemini returned an embedding "
+                "with no values."
+            )
+
+        if len(values) != EMBEDDING_DIMENSION:
+            raise RuntimeError(
+                "Unexpected embedding dimension: "
+                f"expected {EMBEDDING_DIMENSION}, "
+                f"received {len(values)}."
+            )
+
+        vectors.append(
+            list(values)
+        )
+
+    return vectors
 
     if not result.embeddings:
         raise RuntimeError(
@@ -153,19 +216,11 @@ def embed_document_batch(
     return vectors
 
 
-
 def embed_all_chunks(
     chunks: list[Chunk],
     client: genai.Client,
     batch_size: int = BATCH_SIZE,
 ) -> np.ndarray:
-    """
-    Embed all knowledge chunks in batches.
-
-    Returns:
-        np.ndarray with shape:
-        (number_of_chunks, EMBEDDING_DIMENSION)
-    """
 
     if batch_size <= 0:
         raise ValueError(
@@ -175,6 +230,9 @@ def embed_all_chunks(
     all_vectors = []
 
     total_chunks = len(chunks)
+
+    window_start = time.monotonic()
+    embeddings_in_window = 0
 
     for start in range(
         0,
@@ -187,9 +245,45 @@ def embed_all_chunks(
             total_chunks,
         )
 
-        batch = chunks[
-            start:end
-        ]
+        batch = chunks[start:end]
+
+        # ----------------------------------
+        # Respect free-tier RPM limit
+        # ----------------------------------
+
+        if (
+            embeddings_in_window
+            + len(batch)
+            > MAX_EMBEDDINGS_PER_MINUTE
+        ):
+
+            elapsed = (
+                time.monotonic()
+                - window_start
+            )
+
+            wait_seconds = max(
+                0,
+                60 - elapsed,
+            )
+
+            if wait_seconds > 0:
+
+                print(
+                    f"Rate limit window reached. "
+                    f"Waiting "
+                    f"{wait_seconds:.1f}s..."
+                )
+
+                time.sleep(
+                    wait_seconds
+                )
+
+            window_start = (
+                time.monotonic()
+            )
+
+            embeddings_in_window = 0
 
         print(
             f"Embedding chunks "
@@ -204,6 +298,10 @@ def embed_all_chunks(
 
         all_vectors.extend(
             vectors
+        )
+
+        embeddings_in_window += len(
+            batch
         )
 
     matrix = np.asarray(
@@ -224,7 +322,6 @@ def embed_all_chunks(
         )
 
     return matrix
-
 
 
 
@@ -386,6 +483,88 @@ def build_embedding_index(
     print(
         METADATA_PATH
     )
+
+
+
+
+def prepare_query_text(
+    query: str,
+) -> str:
+    """
+    Format a search query for asymmetric retrieval
+    with Gemini Embedding 2.
+    """
+
+    query = query.strip()
+
+    if not query:
+        raise ValueError(
+            "Query must not be empty."
+        )
+
+    return (
+        f"task: search result | "
+        f"query: {query}"
+    )
+
+
+
+def embed_query(
+    query: str,
+    client: genai.Client,
+) -> np.ndarray:
+    """
+    Generate a 768-dimensional embedding
+    for a search query.
+    """
+
+    text = prepare_query_text(
+        query
+    )
+
+    result = client.models.embed_content(
+        model=EMBEDDING_MODEL,
+        contents=text,
+        config=types.EmbedContentConfig(
+            output_dimensionality=(
+                EMBEDDING_DIMENSION
+            ),
+        ),
+    )
+
+    if not result.embeddings:
+        raise RuntimeError(
+            "Gemini returned no query embedding."
+        )
+
+    if len(result.embeddings) != 1:
+        raise RuntimeError(
+            "Expected exactly one query embedding, "
+            f"received {len(result.embeddings)}."
+        )
+
+    values = result.embeddings[0].values
+
+    if values is None:
+        raise RuntimeError(
+            "Gemini returned a query embedding "
+            "with no values."
+        )
+
+    if len(values) != EMBEDDING_DIMENSION:
+        raise RuntimeError(
+            "Unexpected query embedding dimension: "
+            f"expected {EMBEDDING_DIMENSION}, "
+            f"received {len(values)}."
+        )
+
+    return np.asarray(
+        values,
+        dtype=np.float32,
+    )
+
+
+
 
 
 if __name__ == "__main__":
