@@ -5,3 +5,7 @@ __pycache__/
 .DS_Store
 
 knowledge_index/embedding_checkpoint.npz
+
+
+# Local harness sessions contain logs, prompts and tool observations.
+.agent_runtime/
