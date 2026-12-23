@@ -1,0 +1,431 @@
+[
+  {
+    "name": "missing_column",
+    "fixture": "data/incidents/missing_column.csv",
+    "dataset": "orders",
+    "healthy_fixture": "data/archive/orders_healthy.csv",
+    "expected_failed_task": "validate_orders",
+    "expected_log_keywords": [
+      "Missing columns",
+      "amount"
+    ],
+    "root_cause_groups": [
+      [
+        "amount"
+      ],
+      [
+        "missing",
+        "absent",
+        "not present",
+        "not found",
+        "omitted",
+        "does not contain",
+        "does not exist",
+        "not included"
+      ]
+    ],
+    "detail_groups": []
+  },
+  {
+    "name": "datatype_change",
+    "fixture": "data/incidents/datatype_change.csv",
+    "dataset": "orders",
+    "healthy_fixture": "data/archive/orders_healthy.csv",
+    "expected_failed_task": "validate_orders",
+    "expected_log_keywords": [
+      "Invalid customer_id",
+      "CUS_101"
+    ],
+    "root_cause_groups": [
+      [
+        "customer_id"
+      ],
+      [
+        "integer",
+        "datatype",
+        "data type",
+        "type mismatch",
+        "type change",
+        "non-integer",
+        "non-numeric",
+        "invalid type",
+        "integers",
+        "not an integer",
+        "not integers",
+        "invalid integer",
+        "string identifiers",
+        "strings instead",
+        "type violation"
+      ]
+    ],
+    "detail_groups": [
+      [
+        "CUS_101"
+      ]
+    ]
+  },
+  {
+    "name": "null_spike",
+    "fixture": "data/incidents/null_spike.csv",
+    "dataset": "orders",
+    "healthy_fixture": "data/archive/orders_healthy.csv",
+    "expected_failed_task": "validate_orders",
+    "expected_log_keywords": [
+      "customer_id null rate",
+      "40.0%",
+      "20%"
+    ],
+    "root_cause_groups": [
+      [
+        "customer_id"
+      ],
+      [
+        "null",
+        "missing values",
+        "empty values",
+        "nulls",
+        "blank values",
+        "missing entries",
+        "empty entries"
+      ],
+      [
+        "exceed",
+        "above",
+        "too high",
+        "threshold",
+        "limit",
+        "maximum",
+        "max null",
+        "violation",
+        "higher",
+        "exceeds",
+        "exceeded",
+        "violates",
+        "too many",
+        "over"
+      ]
+    ],
+    "detail_groups": [
+      [
+        "40%",
+        "40.0%",
+        "0.4"
+      ],
+      [
+        "20%",
+        "20.0%",
+        "0.2"
+      ]
+    ]
+  },
+  {
+    "name": "duplicate_rows",
+    "fixture": "data/incidents/duplicate_rows.csv",
+    "dataset": "orders",
+    "healthy_fixture": "data/archive/orders_healthy.csv",
+    "expected_failed_task": "validate_orders",
+    "expected_log_keywords": [
+      "duplicate order_id"
+    ],
+    "root_cause_groups": [
+      [
+        "order_id"
+      ],
+      [
+        "duplicate",
+        "duplicated",
+        "non-unique",
+        "not unique",
+        "uniqueness",
+        "duplicates",
+        "duplicate values",
+        "repeated",
+        "not uniquely"
+      ]
+    ],
+    "detail_groups": [
+      [
+        "1003"
+      ]
+    ]
+  },
+  {
+    "name": "payments_missing_currency",
+    "dataset": "payments",
+    "fixture": "data/incidents/payments/missing_currency.csv",
+    "healthy_fixture": "data/archive/payments_healthy.csv",
+    "expected_failed_task": "validate_payments",
+    "expected_log_keywords": [
+      "Missing columns",
+      "currency"
+    ],
+    "root_cause_groups": [
+      [
+        "currency"
+      ],
+      [
+        "missing",
+        "absent",
+        "not present",
+        "not found",
+        "omitted",
+        "does not contain",
+        "does not exist",
+        "not included"
+      ]
+    ],
+    "detail_groups": []
+  },
+  {
+    "name": "payments_bad_payment_time",
+    "dataset": "payments",
+    "fixture": "data/incidents/payments/bad_payment_time.csv",
+    "healthy_fixture": "data/archive/payments_healthy.csv",
+    "expected_failed_task": "validate_payments",
+    "expected_log_keywords": [
+      "Invalid payment_time",
+      "not-a-datetime"
+    ],
+    "root_cause_groups": [
+      [
+        "payment_time"
+      ],
+      [
+        "invalid",
+        "malformed",
+        "not a valid",
+        "non-datetime",
+        "not a datetime",
+        "parse",
+        "format",
+        "unparseable"
+      ]
+    ],
+    "detail_groups": [
+      [
+        "not-a-datetime"
+      ]
+    ]
+  },
+  {
+    "name": "payments_user_id_null_spike",
+    "dataset": "payments",
+    "fixture": "data/incidents/payments/user_id_null_spike.csv",
+    "healthy_fixture": "data/archive/payments_healthy.csv",
+    "expected_failed_task": "validate_payments",
+    "expected_log_keywords": [
+      "user_id null rate",
+      "40.0%",
+      "20%"
+    ],
+    "root_cause_groups": [
+      [
+        "user_id"
+      ],
+      [
+        "null",
+        "missing values",
+        "empty values",
+        "nulls",
+        "blank values",
+        "missing entries",
+        "empty entries"
+      ],
+      [
+        "exceed",
+        "above",
+        "too high",
+        "threshold",
+        "limit",
+        "maximum",
+        "max null",
+        "violation",
+        "higher",
+        "exceeds",
+        "exceeded",
+        "violates",
+        "too many",
+        "over"
+      ]
+    ],
+    "detail_groups": [
+      [
+        "40%",
+        "40.0%",
+        "0.4"
+      ],
+      [
+        "20%",
+        "20.0%",
+        "0.2"
+      ]
+    ]
+  },
+  {
+    "name": "payments_duplicate_payment_id",
+    "dataset": "payments",
+    "fixture": "data/incidents/payments/duplicate_payment_id.csv",
+    "healthy_fixture": "data/archive/payments_healthy.csv",
+    "expected_failed_task": "validate_payments",
+    "expected_log_keywords": [
+      "duplicate payment_id",
+      "PAY-1003"
+    ],
+    "root_cause_groups": [
+      [
+        "payment_id"
+      ],
+      [
+        "duplicate",
+        "duplicated",
+        "non-unique",
+        "not unique",
+        "uniqueness",
+        "duplicates",
+        "duplicate values",
+        "repeated",
+        "not uniquely"
+      ]
+    ],
+    "detail_groups": [
+      [
+        "PAY-1003"
+      ]
+    ]
+  },
+  {
+    "name": "orders_invalid_order_date",
+    "dataset": "orders",
+    "fixture": "data/incidents/v3/orders_invalid_order_date.csv",
+    "healthy_fixture": "data/archive/orders_healthy.csv",
+    "expected_failed_task": "validate_orders",
+    "expected_log_keywords": [
+      "Invalid order_date",
+      "not-a-date"
+    ],
+    "root_cause_groups": [
+      [
+        "order_date"
+      ],
+      [
+        "invalid",
+        "malformed",
+        "not a valid",
+        "parse",
+        "format",
+        "unparseable"
+      ]
+    ],
+    "detail_groups": [
+      [
+        "not-a-date"
+      ]
+    ]
+  },
+  {
+    "name": "orders_negative_amount",
+    "dataset": "orders",
+    "fixture": "data/incidents/v3/orders_negative_amount.csv",
+    "healthy_fixture": "data/archive/orders_healthy.csv",
+    "expected_failed_task": "validate_orders",
+    "expected_log_keywords": [
+      "Invalid amount",
+      "-13.25"
+    ],
+    "root_cause_groups": [
+      [
+        "amount"
+      ],
+      [
+        "negative",
+        "non-positive",
+        "nonpositive",
+        "positive",
+        "greater than zero",
+        "greater than 0",
+        "> 0",
+        ">0",
+        "below zero",
+        "less than zero",
+        "range"
+      ]
+    ],
+    "detail_groups": [
+      [
+        "-13.25"
+      ]
+    ]
+  },
+  {
+    "name": "payments_invalid_user_id",
+    "dataset": "payments",
+    "fixture": "data/incidents/v3/payments_invalid_user_id.csv",
+    "healthy_fixture": "data/archive/payments_healthy.csv",
+    "expected_failed_task": "validate_payments",
+    "expected_log_keywords": [
+      "Invalid user_id",
+      "user_BROKEN"
+    ],
+    "root_cause_groups": [
+      [
+        "user_id"
+      ],
+      [
+        "integer",
+        "datatype",
+        "data type",
+        "type mismatch",
+        "non-integer",
+        "non-numeric",
+        "invalid type",
+        "not a valid",
+        "integers",
+        "not an integer",
+        "not integers",
+        "invalid integer",
+        "string identifiers",
+        "strings instead",
+        "type violation"
+      ]
+    ],
+    "detail_groups": [
+      [
+        "user_BROKEN"
+      ]
+    ]
+  },
+  {
+    "name": "payments_negative_amount",
+    "dataset": "payments",
+    "fixture": "data/incidents/v3/payments_negative_amount.csv",
+    "healthy_fixture": "data/archive/payments_healthy.csv",
+    "expected_failed_task": "validate_payments",
+    "expected_log_keywords": [
+      "Invalid amount",
+      "-17.25"
+    ],
+    "root_cause_groups": [
+      [
+        "amount"
+      ],
+      [
+        "negative",
+        "non-positive",
+        "nonpositive",
+        "positive",
+        "greater than zero",
+        "greater than 0",
+        "> 0",
+        ">0",
+        "below zero",
+        "less than zero",
+        "range"
+      ]
+    ],
+    "detail_groups": [
+      [
+        "-17.25"
+      ]
+    ]
+  }
+]
