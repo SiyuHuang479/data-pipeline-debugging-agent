@@ -1,0 +1,471 @@
+[
+  {
+    "id": "smoke_airflow",
+    "group": "smoke",
+    "category": "airflow",
+    "query": "Why is my Airflow task upstream_failed?",
+    "relevance_reason": "The result must explain dependency failure rather than a local exception.",
+    "relevant_sections": [
+      {
+        "source": "knowledge/external/airflow_task_states.md",
+        "h2": "upstream_failed",
+        "h3": null
+      },
+      {
+        "source": "knowledge/external/airflow_task_states.md",
+        "h2": "failed vs upstream_failed",
+        "h3": null
+      },
+      {
+        "source": "knowledge/external/airflow_task_states.md",
+        "h2": "Example — Upstream Failure Is Not a Local Exception",
+        "h3": null
+      },
+      {
+        "source": "knowledge/external/airflow_task_states.md",
+        "h2": "Failure Propagation Example",
+        "h3": null
+      },
+      {
+        "source": "knowledge/external/airflow_task_states.md",
+        "h2": "Important Cautions",
+        "h3": "Do Not Treat upstream_failed as a Task Exception"
+      }
+    ]
+  },
+  {
+    "id": "smoke_docker",
+    "group": "smoke",
+    "category": "postgres",
+    "query": "PostgreSQL connection refused when the application is running inside a Docker container.",
+    "relevance_reason": "The result must help inspect the client network context or show a comparable addressing incident.",
+    "relevant_sections": [
+      {
+        "source": "knowledge/runbooks/postgres_connection_failure.md",
+        "h2": "Investigation Workflow",
+        "h3": "Step 5 — Verify Network Context"
+      },
+      {
+        "source": "knowledge/runbooks/postgres_connection_failure.md",
+        "h2": "Common Root-Cause Categories",
+        "h3": "Container Networking Confusion"
+      },
+      {
+        "source": "knowledge/incidents/historical_incidents.md",
+        "incident_name": "Incident 5 — Database Connection Addressing Problem"
+      }
+    ]
+  },
+  {
+    "id": "smoke_historical_type",
+    "group": "smoke",
+    "category": "incident",
+    "query": "Have we seen a previous incident where an integer identifier changed to a prefixed string?",
+    "relevance_reason": "Only the actual incident record answers the request for a previous example; retrieval guidance is not enough.",
+    "relevant_sections": [
+      {
+        "source": "knowledge/incidents/historical_incidents.md",
+        "incident_name": "Incident 1 — Identifier Datatype Change"
+      }
+    ]
+  },
+  {
+    "id": "smoke_duplicates",
+    "group": "smoke",
+    "category": "data_quality",
+    "query": "How should I investigate duplicate identifiers before deleting duplicate records?",
+    "relevance_reason": "The result must address investigation or the risk of deleting legitimate data.",
+    "relevant_sections": [
+      {
+        "source": "knowledge/runbooks/data_quality_failure.md",
+        "h2": "Special Case — Duplicate Identifier",
+        "h3": null
+      },
+      {
+        "source": "knowledge/incidents/historical_incidents.md",
+        "incident_name": "Incident 4 — Duplicate Identifier"
+      },
+      {
+        "source": "knowledge/runbooks/data_quality_failure.md",
+        "h2": "Important Cautions",
+        "h3": "Do Not Automatically Delete Duplicates"
+      },
+      {
+        "source": "knowledge/runbooks/data_quality_failure.md",
+        "h2": "Questions to Investigate",
+        "h3": "Duplicates"
+      }
+    ]
+  },
+  {
+    "id": "smoke_nulls",
+    "group": "smoke",
+    "category": "data_quality",
+    "query": "Should I increase the null-rate threshold when the input dataset suddenly contains more nulls?",
+    "relevance_reason": "The result must explain why a violation does not justify automatically relaxing the threshold.",
+    "relevant_sections": [
+      {
+        "source": "knowledge/incidents/historical_incidents.md",
+        "incident_name": "Incident 3 — Null-Rate Spike"
+      },
+      {
+        "source": "knowledge/runbooks/data_quality_failure.md",
+        "h2": "Special Case — Null-Rate Spike",
+        "h3": null
+      },
+      {
+        "source": "knowledge/runbooks/data_quality_failure.md",
+        "h2": "Important Cautions",
+        "h3": "Do Not Automatically Relax Thresholds"
+      }
+    ]
+  },
+  {
+    "id": "airflow_branching",
+    "group": "new",
+    "category": "airflow",
+    "query": "A branch was deliberately not selected. Is its skipped task evidence of a pipeline failure?",
+    "relevance_reason": "Distinguish legitimate branching/skipping from failure.",
+    "relevant_sections": [
+      {
+        "source": "knowledge/external/airflow_task_states.md",
+        "h2": "skipped",
+        "h3": null
+      },
+      {
+        "source": "knowledge/external/airflow_task_states.md",
+        "h2": "Example — Branching",
+        "h3": null
+      },
+      {
+        "source": "knowledge/external/airflow_task_states.md",
+        "h2": "Important Cautions",
+        "h3": "Do Not Treat skipped as failed"
+      }
+    ]
+  },
+  {
+    "id": "airflow_multiple_failures",
+    "group": "new",
+    "category": "airflow",
+    "query": "Several tasks are marked failed in the same run. How should I decide which one to investigate?",
+    "relevance_reason": "Explain multiple direct failures and investigation priority.",
+    "relevant_sections": [
+      {
+        "source": "knowledge/external/airflow_task_states.md",
+        "h2": "Multiple Failed Tasks",
+        "h3": null
+      },
+      {
+        "source": "knowledge/external/airflow_task_states.md",
+        "h2": "Task-State Investigation Priority",
+        "h3": null
+      },
+      {
+        "source": "knowledge/external/airflow_task_states.md",
+        "h2": "Recommended Investigation Workflow",
+        "h3": null
+      }
+    ]
+  },
+  {
+    "id": "postgres_auth",
+    "group": "new",
+    "category": "postgres",
+    "query": "The client gets a connection refused error. Is resetting the database password the right first step?",
+    "relevance_reason": "Explain connectivity versus authentication and appropriate first evidence.",
+    "relevant_sections": [
+      {
+        "source": "knowledge/runbooks/postgres_connection_failure.md",
+        "h2": "Common Symptoms",
+        "h3": "Connection Refused"
+      },
+      {
+        "source": "knowledge/runbooks/postgres_connection_failure.md",
+        "h2": "Important Cautions",
+        "h3": "Connection Failure Is Not Authentication Failure"
+      },
+      {
+        "source": "knowledge/runbooks/postgres_connection_failure.md",
+        "h2": "Common Symptoms",
+        "h3": "Authentication Failure"
+      }
+    ]
+  },
+  {
+    "id": "postgres_dns",
+    "group": "new",
+    "category": "postgres",
+    "query": "The application cannot resolve the database server name. What should I verify?",
+    "relevance_reason": "Discuss hostname resolution and incorrect host configuration.",
+    "relevant_sections": [
+      {
+        "source": "knowledge/runbooks/postgres_connection_failure.md",
+        "h2": "Common Symptoms",
+        "h3": "Hostname Resolution Failure"
+      },
+      {
+        "source": "knowledge/runbooks/postgres_connection_failure.md",
+        "h2": "Common Root-Cause Categories",
+        "h3": "Incorrect Hostname"
+      },
+      {
+        "source": "knowledge/runbooks/postgres_connection_failure.md",
+        "h2": "Investigation Workflow",
+        "h3": "Step 4 — Retrieve Current Connection Configuration"
+      }
+    ]
+  },
+  {
+    "id": "postgres_readiness",
+    "group": "new",
+    "category": "postgres",
+    "query": "The database container just started and the first connection attempt failed, although subsequent attempts might succeed. What should I check?",
+    "relevance_reason": "Discuss readiness rather than assuming credentials are wrong.",
+    "relevant_sections": [
+      {
+        "source": "knowledge/runbooks/postgres_connection_failure.md",
+        "h2": "Common Root-Cause Categories",
+        "h3": "Database Still Starting"
+      },
+      {
+        "source": "knowledge/runbooks/postgres_connection_failure.md",
+        "h2": "Recommended Actions by Root-Cause Category",
+        "h3": "Database Still Starting"
+      },
+      {
+        "source": "knowledge/runbooks/postgres_connection_failure.md",
+        "h2": "Investigation Workflow",
+        "h3": "Step 3 — Check Database Availability"
+      }
+    ]
+  },
+  {
+    "id": "schema_missing",
+    "group": "new",
+    "category": "schema",
+    "query": "An input file no longer has a column that our contract declares required. How do I verify the mismatch?",
+    "relevance_reason": "Identify missing required columns or compare actual and expected schema.",
+    "relevant_sections": [
+      {
+        "source": "knowledge/runbooks/schema_drift.md",
+        "h2": "Typical Symptoms",
+        "h3": "Missing Required Column"
+      },
+      {
+        "source": "knowledge/runbooks/schema_drift.md",
+        "h2": "Step 5 — Compare Actual and Expected Schema",
+        "h3": null
+      },
+      {
+        "source": "knowledge/runbooks/data_quality_failure.md",
+        "h2": "Step 4 — Retrieve the Declared Contract",
+        "h3": null
+      }
+    ]
+  },
+  {
+    "id": "schema_evolution",
+    "group": "new",
+    "category": "schema",
+    "query": "An upstream producer deliberately changes a field representation. Do we simply reject all new records or coordinate a migration?",
+    "relevance_reason": "Distinguish intended evolution from accidental drift and coordinate changes.",
+    "relevant_sections": [
+      {
+        "source": "knowledge/runbooks/schema_drift.md",
+        "h2": "Step 8 — Determine Whether the Change Was Intentional",
+        "h3": "Intentional Schema Evolution"
+      },
+      {
+        "source": "knowledge/runbooks/schema_drift.md",
+        "h2": "Common Root-Cause Categories",
+        "h3": "Coordinated Schema Migration Was Incomplete"
+      },
+      {
+        "source": "knowledge/runbooks/schema_drift.md",
+        "h2": "Important Cautions",
+        "h3": "New Data Is Not Automatically Wrong"
+      },
+      {
+        "source": "knowledge/incidents/historical_incidents.md",
+        "incident_name": "Incident 1 — Identifier Datatype Change"
+      }
+    ]
+  },
+  {
+    "id": "schema_downstream",
+    "group": "new",
+    "category": "schema",
+    "query": "Input validation succeeds but the target database still expects the old column type. Where should I investigate?",
+    "relevance_reason": "Explain downstream schema incompatibility and inspection.",
+    "relevant_sections": [
+      {
+        "source": "knowledge/runbooks/schema_drift.md",
+        "h2": "Typical Symptoms",
+        "h3": "Database Schema Incompatibility"
+      },
+      {
+        "source": "knowledge/runbooks/schema_drift.md",
+        "h2": "Common Root-Cause Categories",
+        "h3": "Database Schema Is Outdated"
+      },
+      {
+        "source": "knowledge/runbooks/schema_drift.md",
+        "h2": "Step 6 — Inspect Downstream Schema When Relevant",
+        "h3": null
+      }
+    ]
+  },
+  {
+    "id": "quality_invalid_time",
+    "group": "new",
+    "category": "data_quality",
+    "query": "A few timestamps contain arbitrary text while most records parse correctly. How do I distinguish malformed data from a format migration?",
+    "relevance_reason": "Discuss invalid timestamps and distribution of invalid values.",
+    "relevant_sections": [
+      {
+        "source": "knowledge/runbooks/data_quality_failure.md",
+        "h2": "Special Case — Invalid Timestamp",
+        "h3": null
+      },
+      {
+        "source": "knowledge/incidents/historical_incidents.md",
+        "incident_name": "Incident 2 — Invalid Timestamp"
+      }
+    ]
+  },
+  {
+    "id": "quality_range",
+    "group": "new",
+    "category": "data_quality",
+    "query": "A numeric field now contains values outside the declared allowed range. What should I investigate before changing the rule?",
+    "relevance_reason": "Discuss out-of-range values and verify business expectations before threshold changes.",
+    "relevant_sections": [
+      {
+        "source": "knowledge/runbooks/data_quality_failure.md",
+        "h2": "Special Case — Out-of-Range Values",
+        "h3": null
+      },
+      {
+        "source": "knowledge/runbooks/data_quality_failure.md",
+        "h2": "Common Symptoms",
+        "h3": "Out-of-Range Value"
+      },
+      {
+        "source": "knowledge/runbooks/data_quality_failure.md",
+        "h2": "Important Cautions",
+        "h3": "Do Not Automatically Relax Thresholds"
+      }
+    ]
+  },
+  {
+    "id": "concept_contract",
+    "group": "new",
+    "category": "architecture",
+    "query": "Which source should tell the agent the expected data types and null thresholds for the dataset currently being debugged?",
+    "relevance_reason": "Current expected rules come from configuration or contracts, not historical knowledge.",
+    "relevant_sections": [
+      {
+        "source": "knowledge/concepts/system_architecture.md",
+        "h2": "Configuration and Contracts",
+        "h3": null
+      },
+      {
+        "source": "knowledge/concepts/system_architecture.md",
+        "h2": "Architectural Invariants",
+        "h3": "Dataset Expectations Must Come From Configuration"
+      },
+      {
+        "source": "knowledge/concepts/system_architecture.md",
+        "h2": "Knowledge Does Not Replace Configuration",
+        "h3": null
+      },
+      {
+        "source": "knowledge/concepts/system_architecture.md",
+        "h2": "Dataset Contract Validation",
+        "h3": null
+      }
+    ]
+  },
+  {
+    "id": "concept_evidence",
+    "group": "new",
+    "category": "architecture",
+    "query": "A retrieved incident suggests a likely cause but no log or current data confirms it. Can the agent report that cause as established?",
+    "relevance_reason": "Require current evidence and treat retrieved knowledge as interpretation.",
+    "relevant_sections": [
+      {
+        "source": "knowledge/concepts/system_architecture.md",
+        "h2": "Evidence Before Knowledge",
+        "h3": null
+      },
+      {
+        "source": "knowledge/concepts/system_architecture.md",
+        "h2": "Architectural Invariants",
+        "h3": "Root Cause Must Be Evidence-Based"
+      },
+      {
+        "source": "knowledge/concepts/system_architecture.md",
+        "h2": "Knowledge Retrieval Is a Tool, Not the Source of Truth",
+        "h3": null
+      },
+      {
+        "source": "knowledge/concepts/system_architecture.md",
+        "h2": "Knowledge Does Not Replace Runtime State",
+        "h3": null
+      }
+    ]
+  },
+  {
+    "id": "incident_timestamp",
+    "group": "new",
+    "category": "incident",
+    "query": "Find the previous example where timestamp serialization produced invalid strings in otherwise valid input.",
+    "relevance_reason": "Retrieve the complete historical example, not the guidance keywords.",
+    "relevant_sections": [
+      {
+        "source": "knowledge/incidents/historical_incidents.md",
+        "incident_name": "Incident 2 — Invalid Timestamp"
+      }
+    ]
+  },
+  {
+    "id": "incident_null",
+    "group": "new",
+    "category": "incident",
+    "query": "Find the past case where a previously populated field stopped being filled and the nullability threshold was kept unchanged.",
+    "relevance_reason": "Retrieve the actual null-rate incident.",
+    "relevant_sections": [
+      {
+        "source": "knowledge/incidents/historical_incidents.md",
+        "incident_name": "Incident 3 — Null-Rate Spike"
+      }
+    ]
+  },
+  {
+    "id": "incident_duplicate",
+    "group": "new",
+    "category": "incident",
+    "query": "Which past incident investigated retries or non-idempotent processing and checked whether repeated identifiers were legitimate?",
+    "relevance_reason": "Retrieve the actual duplicate-identifier incident.",
+    "relevant_sections": [
+      {
+        "source": "knowledge/incidents/historical_incidents.md",
+        "incident_name": "Incident 4 — Duplicate Identifier"
+      }
+    ]
+  },
+  {
+    "id": "incident_network",
+    "group": "new",
+    "category": "incident",
+    "query": "Find the previous case where a running database was unreachable because a container used a host-side connection address.",
+    "relevance_reason": "Retrieve the actual database addressing incident.",
+    "relevant_sections": [
+      {
+        "source": "knowledge/incidents/historical_incidents.md",
+        "incident_name": "Incident 5 — Database Connection Addressing Problem"
+      }
+    ]
+  }
+]

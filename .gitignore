@@ -3,3 +3,5 @@ logs/
 __pycache__/
 *.pyc
 .DS_Store
+
+knowledge_index/embedding_checkpoint.npz

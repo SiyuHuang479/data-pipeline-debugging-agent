@@ -1,0 +1,2172 @@
+{
+  "timestamp_utc": "2026-12-15T03:18:36.638104+00:00",
+  "retrieval": "cosine_similarity",
+  "top_k": 5,
+  "embedding_model": "gemini-embedding-2",
+  "embedding_dimension": 768,
+  "index_chunk_count": 221,
+  "index_sha256": "e9d6f7f2102d4ce4ad853afa190b343af387f4e6bc54509cd9cd6e2c746ad417",
+  "cases_sha256": "3b61493be84e07628bdbb2e651d1178e5ef610a890249d15ae2971186e569259",
+  "selected_group": "all",
+  "overall": {
+    "total_cases": 21,
+    "evaluated_cases": 21,
+    "errors": 0,
+    "hit_at_1": 0.6666666666666666,
+    "hit_at_3": 0.9047619047619048,
+    "hit_at_5": 0.9523809523809523,
+    "mrr_at_5": 0.7896825396825397,
+    "precision_at_5": 0.4
+  },
+  "by_group": {
+    "new": {
+      "total_cases": 16,
+      "evaluated_cases": 16,
+      "errors": 0,
+      "hit_at_1": 0.625,
+      "hit_at_3": 0.875,
+      "hit_at_5": 0.9375,
+      "mrr_at_5": 0.7552083333333334,
+      "precision_at_5": 0.3375
+    },
+    "smoke": {
+      "total_cases": 5,
+      "evaluated_cases": 5,
+      "errors": 0,
+      "hit_at_1": 0.8,
+      "hit_at_3": 1,
+      "hit_at_5": 1,
+      "mrr_at_5": 0.9,
+      "precision_at_5": 0.6
+    }
+  },
+  "by_category": {
+    "airflow": {
+      "total_cases": 3,
+      "evaluated_cases": 3,
+      "errors": 0,
+      "hit_at_1": 0.6666666666666666,
+      "hit_at_3": 1,
+      "hit_at_5": 1,
+      "mrr_at_5": 0.8333333333333334,
+      "precision_at_5": 0.6666666666666666
+    },
+    "architecture": {
+      "total_cases": 2,
+      "evaluated_cases": 2,
+      "errors": 0,
+      "hit_at_1": 0.5,
+      "hit_at_3": 0.5,
+      "hit_at_5": 1,
+      "mrr_at_5": 0.625,
+      "precision_at_5": 0.30000000000000004
+    },
+    "data_quality": {
+      "total_cases": 4,
+      "evaluated_cases": 4,
+      "errors": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "hit_at_5": 1,
+      "mrr_at_5": 1.0,
+      "precision_at_5": 0.55
+    },
+    "incident": {
+      "total_cases": 5,
+      "evaluated_cases": 5,
+      "errors": 0,
+      "hit_at_1": 0.4,
+      "hit_at_3": 1,
+      "hit_at_5": 1,
+      "mrr_at_5": 0.7,
+      "precision_at_5": 0.2
+    },
+    "postgres": {
+      "total_cases": 4,
+      "evaluated_cases": 4,
+      "errors": 0,
+      "hit_at_1": 0.75,
+      "hit_at_3": 1,
+      "hit_at_5": 1,
+      "mrr_at_5": 0.8333333333333334,
+      "precision_at_5": 0.45
+    },
+    "schema": {
+      "total_cases": 3,
+      "evaluated_cases": 3,
+      "errors": 0,
+      "hit_at_1": 0.6666666666666666,
+      "hit_at_3": 0.6666666666666666,
+      "hit_at_5": 0.6666666666666666,
+      "mrr_at_5": 0.6666666666666666,
+      "precision_at_5": 0.26666666666666666
+    }
+  },
+  "results": [
+    {
+      "id": "smoke_airflow",
+      "group": "smoke",
+      "category": "airflow",
+      "query": "Why is my Airflow task upstream_failed?",
+      "relevant_sections": [
+        {
+          "source": "knowledge/external/airflow_task_states.md",
+          "h2": "upstream_failed",
+          "h3": null
+        },
+        {
+          "source": "knowledge/external/airflow_task_states.md",
+          "h2": "failed vs upstream_failed",
+          "h3": null
+        },
+        {
+          "source": "knowledge/external/airflow_task_states.md",
+          "h2": "Example — Upstream Failure Is Not a Local Exception",
+          "h3": null
+        },
+        {
+          "source": "knowledge/external/airflow_task_states.md",
+          "h2": "Failure Propagation Example",
+          "h3": null
+        },
+        {
+          "source": "knowledge/external/airflow_task_states.md",
+          "h2": "Important Cautions",
+          "h3": "Do Not Treat upstream_failed as a Task Exception"
+        }
+      ],
+      "status": "OK",
+      "ranking": [
+        {
+          "rank": 1,
+          "score": 0.8269969820976257,
+          "chunk_id": "chunk_00b5cd006f78a100",
+          "source": "knowledge/external/airflow_task_states.md",
+          "document_type": "external_reference",
+          "h1": "Airflow Task States — Debugging Reference",
+          "h2": "upstream_failed",
+          "h3": null,
+          "incident_name": null,
+          "text": "# Airflow Task States — Debugging Reference\n## upstream_failed\n\nA task in the `upstream_failed` state did not complete because one of its upstream dependencies failed.\n\nConceptually:\n\n```text\nupstream task failed\n        ↓\ndependency condition not satisfied\n        ↓\ndownstream task = upstream_failed\n```\n\nThis usually means the downstream task is a **consequence** of another failure.\n\nIt does not normally mean that the downstream task itself raised an exception.\n\n---",
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "score": 0.8055068254470825,
+          "chunk_id": "chunk_9f9fd9d8dfcb232d",
+          "source": "knowledge/external/airflow_task_states.md",
+          "document_type": "external_reference",
+          "h1": "Airflow Task States — Debugging Reference",
+          "h2": "failed vs upstream_failed",
+          "h3": null,
+          "incident_name": null,
+          "text": "# Airflow Task States — Debugging Reference\n## failed vs upstream_failed\n\nThis distinction is one of the most important Airflow debugging signals.\n\nConsider:\n\n```text\nvalidate_data = failed\ntransform_data = upstream_failed\nload_data = upstream_failed\n```\n\nThe preferred investigation order is:\n\n```text\nvalidate_data\n```\n\nfirst.\n\nWhy?\n\nBecause:\n\n```text\nvalidate_data = failed\n```\n\nindicates that the task itself executed and failed.\n\nMeanwhile:\n\n```text\ntransform_data = upstream_failed\n```\n\nand:\n\n```text\nload_data = upstream_failed\n```\n\nindicate that those tasks were blocked by dependency failure.\n\nThe downstream states describe propagation of the failure, not necessarily additional independent errors.\n\n---",
+          "relevant": true
+        },
+        {
+          "rank": 3,
+          "score": 0.7954010963439941,
+          "chunk_id": "chunk_fad4552ef78d5576",
+          "source": "knowledge/external/airflow_task_states.md",
+          "document_type": "external_reference",
+          "h1": "Airflow Task States — Debugging Reference",
+          "h2": "Example — Upstream Failure Is Not a Local Exception",
+          "h3": null,
+          "incident_name": null,
+          "text": "# Airflow Task States — Debugging Reference\n## Example — Upstream Failure Is Not a Local Exception\n\nObserved states:\n\n```text\nvalidate  = failed\ntransform = upstream_failed\n```\n\nIncorrect interpretation:\n\n```text\ntransform crashed because its code is broken\n```\n\nEvidence does not support that conclusion.\n\nBetter interpretation:\n\n```text\ntransform could not proceed because an upstream dependency failed\n```\n\nThe Agent should inspect:\n\n```text\nvalidate\n```\n\nbefore investigating transform code.\n\n---",
+          "relevant": true
+        },
+        {
+          "rank": 4,
+          "score": 0.7817552089691162,
+          "chunk_id": "chunk_a976c466ce7d1e35",
+          "source": "knowledge/external/airflow_task_states.md",
+          "document_type": "external_reference",
+          "h1": "Airflow Task States — Debugging Reference",
+          "h2": "Failure Propagation Example",
+          "h3": null,
+          "incident_name": null,
+          "text": "# Airflow Task States — Debugging Reference\n## Failure Propagation Example\n\nConsider this dependency chain:\n\n```text\nextract\n   ↓\nvalidate\n   ↓\ntransform\n   ↓\nload\n```\n\nSuppose the observed states are:\n\n```text\nextract   = success\nvalidate  = failed\ntransform = upstream_failed\nload      = upstream_failed\n```\n\nA useful debugging interpretation is:\n\n```text\nextract completed successfully\n        ↓\nvalidate attempted execution and failed\n        ↓\ntransform could not proceed\n        ↓\nload could not proceed\n```\n\nThe primary failure is:\n\n```text\nvalidate\n```\n\nThe Agent should inspect the validation task logs before investigating transform or load logic.\n\n---",
+          "relevant": true
+        },
+        {
+          "rank": 5,
+          "score": 0.7741590142250061,
+          "chunk_id": "chunk_63c42727e145a5c0",
+          "source": "knowledge/external/airflow_task_states.md",
+          "document_type": "external_reference",
+          "h1": "Airflow Task States — Debugging Reference",
+          "h2": "Important Cautions",
+          "h3": "Do Not Treat upstream_failed as a Task Exception",
+          "incident_name": null,
+          "text": "# Airflow Task States — Debugging Reference\n## Important Cautions\n### Do Not Treat upstream_failed as a Task Exception\n\nA task with:\n\n```text\nupstream_failed\n```\n\nmay never have executed its own business logic.\n\nDo not attribute a local exception to that task unless logs or execution evidence show one.\n\n---",
+          "relevant": true
+        }
+      ],
+      "metrics": {
+        "first_relevant_rank": 1,
+        "hit_at_1": 1,
+        "hit_at_3": 1,
+        "hit_at_5": 1,
+        "rr_at_5": 1.0,
+        "precision_at_5": 1.0
+      },
+      "elapsed_seconds": 1.553
+    },
+    {
+      "id": "smoke_docker",
+      "group": "smoke",
+      "category": "postgres",
+      "query": "PostgreSQL connection refused when the application is running inside a Docker container.",
+      "relevant_sections": [
+        {
+          "source": "knowledge/runbooks/postgres_connection_failure.md",
+          "h2": "Investigation Workflow",
+          "h3": "Step 5 — Verify Network Context"
+        },
+        {
+          "source": "knowledge/runbooks/postgres_connection_failure.md",
+          "h2": "Common Root-Cause Categories",
+          "h3": "Container Networking Confusion"
+        },
+        {
+          "source": "knowledge/incidents/historical_incidents.md",
+          "incident_name": "Incident 5 — Database Connection Addressing Problem"
+        }
+      ],
+      "status": "OK",
+      "ranking": [
+        {
+          "rank": 1,
+          "score": 0.7765746712684631,
+          "chunk_id": "chunk_d20b4431c2dbcc54",
+          "source": "knowledge/runbooks/postgres_connection_failure.md",
+          "document_type": "runbook",
+          "h1": "PostgreSQL Connection Failure Runbook",
+          "h2": "Investigation Workflow",
+          "h3": "Step 5 — Verify Network Context",
+          "incident_name": null,
+          "text": "# PostgreSQL Connection Failure Runbook\n## Investigation Workflow\n### Step 5 — Verify Network Context\n\nDetermine the relationship between the application and PostgreSQL.\n\nQuestions include:\n\n* Is the application running on the host or in a container?\n* Is PostgreSQL running on the host or in a container?\n* Are both services on the same container network?\n* Is the application using a host-side address from inside a container?\n* Is it using a container-only service name from the host?\n* Is the configured port internal or host-published?\n\nThis step is especially important when the error is `connection refused` or a hostname resolution failure.\n\n---",
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "score": 0.7626060247421265,
+          "chunk_id": "chunk_2a8c0bdba7f698ce",
+          "source": "knowledge/runbooks/postgres_connection_failure.md",
+          "document_type": "runbook",
+          "h1": "PostgreSQL Connection Failure Runbook",
+          "h2": "Common Root-Cause Categories",
+          "h3": "Container Networking Confusion",
+          "incident_name": null,
+          "text": "# PostgreSQL Connection Failure Runbook\n## Common Root-Cause Categories\n### Container Networking Confusion\n\nApplications running on the host and applications running inside containers may require different database addresses.\n\nA database address is meaningful only from a particular network context.\n\n#### Container-to-Container Communication\n\nWhen an application and PostgreSQL run in containers on the same managed network, communication commonly uses:\n\n```text\nservice name + container port\n```\n\nThe published host port may not be the correct address for container-to-container communication.\n\n#### Host-to-Container Communication\n\nWhen an application runs directly on the host and PostgreSQL runs inside a container, communication commonly uses:\n\n```text\nhost-accessible address + published host port\n```\n\nThe container's internal service name may not be resolvable from the host.\n\nThese are general networking patterns, not fixed deployment rules.\n\n**Always retrieve the current environment configuration before recommending a specific hostname or port.**\n\n---",
+          "relevant": true
+        },
+        {
+          "rank": 3,
+          "score": 0.7515233159065247,
+          "chunk_id": "chunk_8328a707c5c10443",
+          "source": "knowledge/incidents/historical_incidents.md",
+          "document_type": "historical_incident",
+          "h1": "Incident 5 — Database Connection Addressing Problem",
+          "h2": null,
+          "h3": null,
+          "incident_name": "Incident 5 — Database Connection Addressing Problem",
+          "text": "# Incident 5 — Database Connection Addressing Problem\n\n## Symptoms\n\nA pipeline task failed while attempting to connect to PostgreSQL.\n\nThe runtime error included:\n\n```text\nconnection refused\n```\n\nThe database service itself was available.\n\n---\n\n## Root Cause\n\nThe application was running inside a container but attempted to connect using a database address intended for host-side access.\n\nThe address was valid from one network context but not from the application's current container network context.\n\nThe incident was therefore caused by host-versus-container addressing confusion.\n\nConceptually:\n\n```text\naddress valid from host\n        ≠\naddress valid from container network\n```\n\n---\n\n## Evidence\n\nRelevant evidence included:\n\n* the task log reported a connection failure\n* the database service was running\n* the application executed inside a container\n* the configured database address corresponded to host-side access\n* the failing container could not reach PostgreSQL through that address\n* the deployment provided a different address appropriate for container-to-container communication\n\nThe failure occurred before successful authentication.\n\nTherefore, incorrect credentials were not the primary explanation.\n\n---\n\n## Resolution\n\nThe application connection configuration was updated to use the database address appropriate for that deployment's container network.\n\nThe exact address came from that deployment's environment configuration.\n\nThe pipeline was then able to establish the expected connection.\n\n---\n\n## Lessons\n\nApplications running on the host and applications running inside containers may require different connection addresses.\n\nA reusable networking principle is:\n\n```text\nhost-to-container communication\nmay use host-accessible published ports\n```\n\nwhile:\n\n```text\ncontainer-to-container communication\nmay use service-visible names and internal ports\n```\n\nThese are general patterns, not fixed configuration values.\n\nWhen a connection failure occurs:\n\n```text\ndetermine where the client is running\n        ↓\nretrieve current environment configuration\n        ↓\ndetermine where the database is running\n        ↓\nverify the address from the client's network context\n```\n\nDo not copy the hostname or port from this historical incident into a current diagnosis.\n\n---",
+          "relevant": true
+        },
+        {
+          "rank": 4,
+          "score": 0.7447551488876343,
+          "chunk_id": "chunk_94a03ada0c77ed46",
+          "source": "knowledge/incidents/historical_incidents.md",
+          "document_type": "historical_incident",
+          "h1": "Retrieval Guidance",
+          "h2": null,
+          "h3": "Database Connection Addressing Problem",
+          "incident_name": null,
+          "text": "# Retrieval Guidance\n### Database Connection Addressing Problem\n\nRelevant to queries involving:\n\n* connection refused\n* PostgreSQL connectivity\n* Docker networking\n* host vs container address\n* container-to-container communication\n\nRetrieved incidents should be used as investigation context, not as direct proof of the current root cause.\n\n---",
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "score": 0.7442693710327148,
+          "chunk_id": "chunk_c2473d6224015a2a",
+          "source": "knowledge/runbooks/postgres_connection_failure.md",
+          "document_type": "runbook",
+          "h1": "PostgreSQL Connection Failure Runbook",
+          "h2": "Common Root-Cause Categories",
+          "h3": "Network Connectivity Problem",
+          "incident_name": null,
+          "text": "# PostgreSQL Connection Failure Runbook\n## Common Root-Cause Categories\n### Network Connectivity Problem\n\nThe application and PostgreSQL may be unable to communicate even when both are running.\n\nPossible causes include:\n\n* different container networks\n* routing problems\n* firewall restrictions\n* network policy restrictions\n* unreachable host\n* incorrect service discovery\n\nRecommended response:\n\n1. Confirm both services are running.\n2. Verify their network relationship.\n3. Test whether the configured database host is reachable from the application environment.\n4. Test whether the configured database port is reachable.\n5. Investigate network configuration when reachability fails.\n\n---",
+          "relevant": false
+        }
+      ],
+      "metrics": {
+        "first_relevant_rank": 1,
+        "hit_at_1": 1,
+        "hit_at_3": 1,
+        "hit_at_5": 1,
+        "rr_at_5": 1.0,
+        "precision_at_5": 0.6
+      },
+      "elapsed_seconds": 0.505
+    },
+    {
+      "id": "smoke_historical_type",
+      "group": "smoke",
+      "category": "incident",
+      "query": "Have we seen a previous incident where an integer identifier changed to a prefixed string?",
+      "relevant_sections": [
+        {
+          "source": "knowledge/incidents/historical_incidents.md",
+          "incident_name": "Incident 1 — Identifier Datatype Change"
+        }
+      ],
+      "status": "OK",
+      "ranking": [
+        {
+          "rank": 1,
+          "score": 0.8318386077880859,
+          "chunk_id": "chunk_02aee679e6305451",
+          "source": "knowledge/incidents/historical_incidents.md",
+          "document_type": "historical_incident",
+          "h1": "Retrieval Guidance",
+          "h2": null,
+          "h3": "Identifier Datatype Change",
+          "incident_name": null,
+          "text": "# Retrieval Guidance\n### Identifier Datatype Change\n\nRelevant to queries involving:\n\n* datatype mismatch\n* schema drift\n* identifier format change\n* integer-to-string change\n* upstream schema evolution",
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "score": 0.7451293468475342,
+          "chunk_id": "chunk_46848a24d6469dcd",
+          "source": "knowledge/incidents/historical_incidents.md",
+          "document_type": "historical_incident",
+          "h1": "Incident 1 — Identifier Datatype Change",
+          "h2": null,
+          "h3": null,
+          "incident_name": "Incident 1 — Identifier Datatype Change",
+          "text": "# Incident 1 — Identifier Datatype Change\n\n## Symptoms\n\nA pipeline validation task failed because an identifier field no longer matched its declared datatype.\n\nHistorical pattern:\n\n```text\nExpected representation:\ninteger-like identifier\n\nObserved representation:\nprefixed string identifier\n```\n\nExample conceptual change:\n\n```text\n12345\n```\n\nbecame:\n\n```text\nID-12345\n```\n\nThe validation layer reported a datatype or contract mismatch.\n\n---\n\n## Root Cause\n\nThe upstream producer changed the identifier representation.\n\nThe downstream data contract and pipeline expectations still described the previous integer representation.\n\nThe incident represented schema drift between:\n\n```text\nupstream producer\n        ↓\ndeclared contract\n        ↓\ndownstream pipeline\n```\n\nThe important distinction was whether the upstream change was accidental or intentional.\n\n---\n\n## Evidence\n\nRelevant evidence included:\n\n* the failing validation task reported a datatype mismatch\n* current input values consistently used the new prefixed string representation\n* the declared contract still expected an integer representation\n* downstream components had not yet been updated for the new representation\n\nThe consistency of the new representation across the dataset suggested a producer-level change rather than a small number of malformed records.\n\n---\n\n## Resolution\n\nTwo possible resolution paths were identified.\n\n### If the change was unintended\n\nRestore the upstream producer to the expected identifier representation.\n\nThen:\n\n* regenerate affected data when appropriate\n* rerun validation\n* confirm downstream compatibility\n\n### If the change was intentional\n\nTreat the incident as coordinated schema evolution.\n\nRequired changes may include:\n\n* update the dataset contract\n* update transformation logic\n* update downstream storage schema when necessary\n* update downstream consumers\n* validate the migration end to end\n\n---\n\n## Lessons\n\nA datatype mismatch does not automatically prove that incoming data is wrong.\n\nA systematic representation change may indicate schema evolution.\n\nThe reusable investigation pattern is:\n\n```text\nobserve datatype mismatch\n        ↓\ninspect actual values\n        ↓\ncompare against current contract\n        ↓\ndetermine whether change is isolated or systematic\n        ↓\ndetermine whether change was intentional\n```\n\nDo not change validation rules solely to make the pipeline pass.\n\n---",
+          "relevant": true
+        },
+        {
+          "rank": 3,
+          "score": 0.7260172367095947,
+          "chunk_id": "chunk_038c93da159ace9a",
+          "source": "knowledge/incidents/historical_incidents.md",
+          "document_type": "historical_incident",
+          "h1": "Retrieval Guidance",
+          "h2": null,
+          "h3": "Duplicate Identifier",
+          "incident_name": null,
+          "text": "# Retrieval Guidance\n### Duplicate Identifier\n\nRelevant to queries involving:\n\n* duplicate records\n* uniqueness violation\n* repeated ingestion\n* retry behavior\n* deduplication failure",
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "score": 0.7182627320289612,
+          "chunk_id": "chunk_285b4ede161892d9",
+          "source": "knowledge/incidents/historical_incidents.md",
+          "document_type": "historical_incident",
+          "h1": "Using Historical Incidents During Diagnosis",
+          "h2": "Bad Use of Historical Data-Quality Knowledge",
+          "h3": null,
+          "incident_name": null,
+          "text": "# Using Historical Incidents During Diagnosis\n## Bad Use of Historical Data-Quality Knowledge\n\nCurrent evidence:\n\n```text\nduplicate identifier detected\n```\n\nHistorical incident:\n\n```text\nprevious incident was caused by retry behavior\n```\n\nBad reasoning:\n\n```text\ncurrent incident must also be caused by retries\n```\n\nOther causes remain possible until supported by current evidence.\n\n---",
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "score": 0.7158623933792114,
+          "chunk_id": "chunk_e632ca093776f336",
+          "source": "knowledge/incidents/historical_incidents.md",
+          "document_type": "historical_incident",
+          "h1": "Incident 4 — Duplicate Identifier",
+          "h2": null,
+          "h3": null,
+          "incident_name": "Incident 4 — Duplicate Identifier",
+          "text": "# Incident 4 — Duplicate Identifier\n\n## Symptoms\n\nA validation task detected repeated values in a field declared to be unique.\n\nHistorical symptom:\n\n```text\nduplicate identifier detected\n```\n\nMultiple records shared the same identifier.\n\n---\n\n## Root Cause\n\nThe incident was consistent with repeated upstream generation or processing.\n\nPossible contributing mechanisms included:\n\n* upstream retries\n* duplicate event generation\n* overlapping ingestion\n* failed deduplication\n* non-idempotent processing\n\nThe important investigation question was whether repeated identifiers genuinely represented invalid duplicates.\n\n---\n\n## Evidence\n\nRelevant evidence included:\n\n* uniqueness validation failed\n* repeated identifier values were present in the current dataset\n* multiple records were associated with the same identifier\n* the current contract declared the field unique\n\nFurther inspection was needed to determine whether the duplicated records were:\n\n```text\nidentical repeated records\n```\n\nor:\n\n```text\ndifferent records sharing the same identifier\n```\n\nThat distinction affected the final remediation.\n\n---\n\n## Resolution\n\nThe pipeline did not automatically delete repeated records.\n\nFirst, the uniqueness requirement was confirmed against intended business semantics.\n\nWhen the records were confirmed to be invalid duplicates, remediation could include:\n\n* correcting upstream retry behavior\n* restoring idempotent generation\n* correcting repeated ingestion\n* repairing deduplication logic\n* removing invalid duplicate records according to business rules\n\nIf repeated identifiers were found to be legitimate, the contract itself required review instead.\n\n---\n\n## Lessons\n\nA duplicate identifier is evidence of a uniqueness-contract violation.\n\nIt does not automatically prove that records should be removed.\n\nBefore deduplicating, determine:\n\n* what defines a logical record\n* whether repeated identifiers are allowed\n* whether duplicate records are identical\n* whether retries or reprocessing occurred\n* whether the uniqueness rule is still valid\n\nDeduplication without business context may destroy legitimate data.\n\n---",
+          "relevant": false
+        }
+      ],
+      "metrics": {
+        "first_relevant_rank": 2,
+        "hit_at_1": 0,
+        "hit_at_3": 1,
+        "hit_at_5": 1,
+        "rr_at_5": 0.5,
+        "precision_at_5": 0.2
+      },
+      "elapsed_seconds": 0.476
+    },
+    {
+      "id": "smoke_duplicates",
+      "group": "smoke",
+      "category": "data_quality",
+      "query": "How should I investigate duplicate identifiers before deleting duplicate records?",
+      "relevant_sections": [
+        {
+          "source": "knowledge/runbooks/data_quality_failure.md",
+          "h2": "Special Case — Duplicate Identifier",
+          "h3": null
+        },
+        {
+          "source": "knowledge/incidents/historical_incidents.md",
+          "incident_name": "Incident 4 — Duplicate Identifier"
+        },
+        {
+          "source": "knowledge/runbooks/data_quality_failure.md",
+          "h2": "Important Cautions",
+          "h3": "Do Not Automatically Delete Duplicates"
+        },
+        {
+          "source": "knowledge/runbooks/data_quality_failure.md",
+          "h2": "Questions to Investigate",
+          "h3": "Duplicates"
+        }
+      ],
+      "status": "OK",
+      "ranking": [
+        {
+          "rank": 1,
+          "score": 0.8192155361175537,
+          "chunk_id": "chunk_e061f17b30d48689",
+          "source": "knowledge/runbooks/data_quality_failure.md",
+          "document_type": "runbook",
+          "h1": "Data Quality Failure Runbook",
+          "h2": "Special Case — Duplicate Identifier",
+          "h3": null,
+          "incident_name": null,
+          "text": "# Data Quality Failure Runbook\n## Special Case — Duplicate Identifier\n\nA duplicate identifier indicates that the observed data conflicts with a uniqueness expectation.\n\nIt does not automatically mean duplicate rows should be deleted.\n\nInvestigate:\n\n```text\nWhich identifier values repeat?\n```\n\n```text\nHow many records are affected?\n```\n\n```text\nAre the records otherwise identical?\n```\n\n```text\nDid retries or repeated ingestion occur?\n```\n\n```text\nIs uniqueness actually a business requirement?\n```\n\nPossible root causes include:\n\n* upstream retry\n* duplicate event generation\n* overlapping batches\n* failed deduplication\n* non-idempotent processing\n* incorrect uniqueness assumption\n\nOnly deduplicate after determining the intended record semantics.\n\n---",
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "score": 0.7616320848464966,
+          "chunk_id": "chunk_e632ca093776f336",
+          "source": "knowledge/incidents/historical_incidents.md",
+          "document_type": "historical_incident",
+          "h1": "Incident 4 — Duplicate Identifier",
+          "h2": null,
+          "h3": null,
+          "incident_name": "Incident 4 — Duplicate Identifier",
+          "text": "# Incident 4 — Duplicate Identifier\n\n## Symptoms\n\nA validation task detected repeated values in a field declared to be unique.\n\nHistorical symptom:\n\n```text\nduplicate identifier detected\n```\n\nMultiple records shared the same identifier.\n\n---\n\n## Root Cause\n\nThe incident was consistent with repeated upstream generation or processing.\n\nPossible contributing mechanisms included:\n\n* upstream retries\n* duplicate event generation\n* overlapping ingestion\n* failed deduplication\n* non-idempotent processing\n\nThe important investigation question was whether repeated identifiers genuinely represented invalid duplicates.\n\n---\n\n## Evidence\n\nRelevant evidence included:\n\n* uniqueness validation failed\n* repeated identifier values were present in the current dataset\n* multiple records were associated with the same identifier\n* the current contract declared the field unique\n\nFurther inspection was needed to determine whether the duplicated records were:\n\n```text\nidentical repeated records\n```\n\nor:\n\n```text\ndifferent records sharing the same identifier\n```\n\nThat distinction affected the final remediation.\n\n---\n\n## Resolution\n\nThe pipeline did not automatically delete repeated records.\n\nFirst, the uniqueness requirement was confirmed against intended business semantics.\n\nWhen the records were confirmed to be invalid duplicates, remediation could include:\n\n* correcting upstream retry behavior\n* restoring idempotent generation\n* correcting repeated ingestion\n* repairing deduplication logic\n* removing invalid duplicate records according to business rules\n\nIf repeated identifiers were found to be legitimate, the contract itself required review instead.\n\n---\n\n## Lessons\n\nA duplicate identifier is evidence of a uniqueness-contract violation.\n\nIt does not automatically prove that records should be removed.\n\nBefore deduplicating, determine:\n\n* what defines a logical record\n* whether repeated identifiers are allowed\n* whether duplicate records are identical\n* whether retries or reprocessing occurred\n* whether the uniqueness rule is still valid\n\nDeduplication without business context may destroy legitimate data.\n\n---",
+          "relevant": true
+        },
+        {
+          "rank": 3,
+          "score": 0.7473137378692627,
+          "chunk_id": "chunk_038c93da159ace9a",
+          "source": "knowledge/incidents/historical_incidents.md",
+          "document_type": "historical_incident",
+          "h1": "Retrieval Guidance",
+          "h2": null,
+          "h3": "Duplicate Identifier",
+          "incident_name": null,
+          "text": "# Retrieval Guidance\n### Duplicate Identifier\n\nRelevant to queries involving:\n\n* duplicate records\n* uniqueness violation\n* repeated ingestion\n* retry behavior\n* deduplication failure",
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "score": 0.7444355487823486,
+          "chunk_id": "chunk_1d378ed8b4bea96e",
+          "source": "knowledge/runbooks/data_quality_failure.md",
+          "document_type": "runbook",
+          "h1": "Data Quality Failure Runbook",
+          "h2": "Common Symptoms",
+          "h3": "Duplicate Identifier",
+          "incident_name": null,
+          "text": "# Data Quality Failure Runbook\n## Common Symptoms\n### Duplicate Identifier\n\nTypical errors include:\n\n```text\nduplicate identifier detected\n```\n\nor:\n\n```text\nuniqueness constraint violated\n```\n\nPossible causes include:\n\n* upstream retry produced duplicate records\n* source emitted the same event more than once\n* deduplication step failed\n* batch overlap caused repeated ingestion\n* identifier generation is incorrect\n* records that appear duplicated are actually valid business events\n* uniqueness assumption is incorrect\n\nDo not immediately delete duplicate records.\n\nFirst determine whether uniqueness is genuinely required.\n\n---",
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "score": 0.7426179647445679,
+          "chunk_id": "chunk_d1f0e930987e39ca",
+          "source": "knowledge/runbooks/data_quality_failure.md",
+          "document_type": "runbook",
+          "h1": "Data Quality Failure Runbook",
+          "h2": "Important Cautions",
+          "h3": "Do Not Automatically Delete Duplicates",
+          "incident_name": null,
+          "text": "# Data Quality Failure Runbook\n## Important Cautions\n### Do Not Automatically Delete Duplicates\n\nRepeated identifiers require business interpretation.\n\nDeleting rows without understanding record identity may remove legitimate events.\n\n---",
+          "relevant": true
+        }
+      ],
+      "metrics": {
+        "first_relevant_rank": 1,
+        "hit_at_1": 1,
+        "hit_at_3": 1,
+        "hit_at_5": 1,
+        "rr_at_5": 1.0,
+        "precision_at_5": 0.6
+      },
+      "elapsed_seconds": 0.454
+    },
+    {
+      "id": "smoke_nulls",
+      "group": "smoke",
+      "category": "data_quality",
+      "query": "Should I increase the null-rate threshold when the input dataset suddenly contains more nulls?",
+      "relevant_sections": [
+        {
+          "source": "knowledge/incidents/historical_incidents.md",
+          "incident_name": "Incident 3 — Null-Rate Spike"
+        },
+        {
+          "source": "knowledge/runbooks/data_quality_failure.md",
+          "h2": "Special Case — Null-Rate Spike",
+          "h3": null
+        },
+        {
+          "source": "knowledge/runbooks/data_quality_failure.md",
+          "h2": "Important Cautions",
+          "h3": "Do Not Automatically Relax Thresholds"
+        }
+      ],
+      "status": "OK",
+      "ranking": [
+        {
+          "rank": 1,
+          "score": 0.7980929017066956,
+          "chunk_id": "chunk_0c4cbc7b9099d9bb",
+          "source": "knowledge/incidents/historical_incidents.md",
+          "document_type": "historical_incident",
+          "h1": "Incident 3 — Null-Rate Spike",
+          "h2": null,
+          "h3": null,
+          "incident_name": "Incident 3 — Null-Rate Spike",
+          "text": "# Incident 3 — Null-Rate Spike\n\n## Symptoms\n\nA field that was normally populated suddenly contained a much larger proportion of null values.\n\nThe validation task reported:\n\n```text\nnull rate exceeds configured threshold\n```\n\nThe field still existed and its general schema had not changed.\n\nThe problem was a change in data completeness.\n\n---\n\n## Root Cause\n\nThe upstream data source experienced a data-quality regression that caused the field to stop being populated for a significant portion of records.\n\nThe issue was not caused by an intentionally relaxed nullability requirement.\n\nThe existing contract still represented the intended data-quality expectation.\n\n---\n\n## Evidence\n\nRelevant evidence included:\n\n* the current null rate exceeded the configured threshold\n* the affected field existed in the input\n* a large portion of records contained null values\n* previous or expected behavior indicated the field should normally be populated\n* the contract still required a lower null rate\n* the issue appeared in the current input rather than being introduced by downstream loading\n\nThe size of the increase indicated a systematic problem rather than a few isolated incomplete records.\n\n---\n\n## Resolution\n\nThe upstream source responsible for populating the field was investigated and corrected.\n\nAffected data was regenerated or reprocessed when possible.\n\nThe configured null threshold was **not** automatically increased.\n\nThe threshold would only be changed if the intended business or data-quality requirement had genuinely changed.\n\n---\n\n## Lessons\n\nA threshold violation is a symptom.\n\nIt does not automatically identify the upstream component responsible.\n\nUseful investigation questions include:\n\n* How many rows are affected?\n* Which columns are affected?\n* Did related fields become null at the same time?\n* Is the issue isolated or widespread?\n* Did an upstream enrichment or extraction process fail?\n\nA sudden null-rate increase should generally trigger investigation before threshold modification.\n\nDo not relax a threshold merely because current data violates it.\n\n---",
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "score": 0.7978827953338623,
+          "chunk_id": "chunk_b6c5154876b3ef71",
+          "source": "knowledge/runbooks/data_quality_failure.md",
+          "document_type": "runbook",
+          "h1": "Data Quality Failure Runbook",
+          "h2": "Special Case — Null-Rate Spike",
+          "h3": null,
+          "incident_name": null,
+          "text": "# Data Quality Failure Runbook\n## Special Case — Null-Rate Spike\n\nA null-rate spike should be investigated as a distribution change, not merely as individual missing values.\n\nUseful evidence includes:\n\n```text\nprevious or expected behavior\n```\n\ncompared with:\n\n```text\ncurrent observed null rate\n```\n\nInvestigate:\n\n* number of null rows\n* percentage of affected rows\n* which columns changed\n* whether related fields changed together\n* whether a particular source subset is affected\n\nPossible interpretations include:\n\n```text\nupstream regression\n```\n\n```text\nfailed enrichment\n```\n\n```text\npartial extraction\n```\n\n```text\nintentional change in field availability\n```\n\nDo not automatically raise the allowed null threshold.\n\nA threshold should change only when the intended data-quality expectation changes.\n\n---",
+          "relevant": true
+        },
+        {
+          "rank": 3,
+          "score": 0.7700294256210327,
+          "chunk_id": "chunk_a2614bed7a5bd08c",
+          "source": "knowledge/runbooks/data_quality_failure.md",
+          "document_type": "runbook",
+          "h1": "Data Quality Failure Runbook",
+          "h2": "Common Symptoms",
+          "h3": "Null-Rate Spike",
+          "incident_name": null,
+          "text": "# Data Quality Failure Runbook\n## Common Symptoms\n### Null-Rate Spike\n\nTypical errors include:\n\n```text\nnull rate exceeds configured threshold\n```\n\nor:\n\n```text\ntoo many missing values\n```\n\nPossible causes include:\n\n* upstream producer stopped populating a field\n* source extraction failed partially\n* upstream transformation introduced nulls\n* data mapping failed\n* new source records legitimately omit the field\n* contract expectations are outdated\n\nA null spike may affect:\n\n* one column\n* several related columns\n* a subset of rows\n* most or all records\n\nThe scale and distribution of the nulls are important evidence.\n\n---",
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "score": 0.7533612251281738,
+          "chunk_id": "chunk_c801c9eff14b60cb",
+          "source": "knowledge/runbooks/schema_drift.md",
+          "document_type": "runbook",
+          "h1": "Schema Drift Runbook",
+          "h2": "Typical Symptoms",
+          "h3": "Nullability Change",
+          "incident_name": null,
+          "text": "# Schema Drift Runbook\n## Typical Symptoms\n### Nullability Change\n\nA field previously expected to be populated may begin containing null values.\n\nPossible causes include:\n\n* upstream source stopped providing the field\n* field became optional\n* transformation logic changed\n* incomplete records are entering the pipeline\n* contract requirements changed\n\nA nullability mismatch overlaps with data-quality failures.\n\nUse schema reasoning to determine whether nulls are now structurally allowed. Use data-quality investigation to determine how often they occur and which records are affected.\n\n---",
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "score": 0.7508507966995239,
+          "chunk_id": "chunk_c485e203596dbfeb",
+          "source": "knowledge/runbooks/data_quality_failure.md",
+          "document_type": "runbook",
+          "h1": "Data Quality Failure Runbook",
+          "h2": "Important Cautions",
+          "h3": "Do Not Automatically Relax Thresholds",
+          "incident_name": null,
+          "text": "# Data Quality Failure Runbook\n## Important Cautions\n### Do Not Automatically Relax Thresholds\n\nA spike in nulls or out-of-range values is not, by itself, evidence that the threshold is too strict.\n\nDetermine whether:\n\n```text\nthe data became incorrect\n```\n\nor:\n\n```text\nthe intended expectation genuinely changed\n```\n\nbefore updating thresholds.\n\n---",
+          "relevant": true
+        }
+      ],
+      "metrics": {
+        "first_relevant_rank": 1,
+        "hit_at_1": 1,
+        "hit_at_3": 1,
+        "hit_at_5": 1,
+        "rr_at_5": 1.0,
+        "precision_at_5": 0.6
+      },
+      "elapsed_seconds": 0.472
+    },
+    {
+      "id": "airflow_branching",
+      "group": "new",
+      "category": "airflow",
+      "query": "A branch was deliberately not selected. Is its skipped task evidence of a pipeline failure?",
+      "relevant_sections": [
+        {
+          "source": "knowledge/external/airflow_task_states.md",
+          "h2": "skipped",
+          "h3": null
+        },
+        {
+          "source": "knowledge/external/airflow_task_states.md",
+          "h2": "Example — Branching",
+          "h3": null
+        },
+        {
+          "source": "knowledge/external/airflow_task_states.md",
+          "h2": "Important Cautions",
+          "h3": "Do Not Treat skipped as failed"
+        }
+      ],
+      "status": "OK",
+      "ranking": [
+        {
+          "rank": 1,
+          "score": 0.7902761101722717,
+          "chunk_id": "chunk_2c12f29fbe2fe4d9",
+          "source": "knowledge/external/airflow_task_states.md",
+          "document_type": "external_reference",
+          "h1": "Airflow Task States — Debugging Reference",
+          "h2": "Example — Branching",
+          "h3": null,
+          "incident_name": null,
+          "text": "# Airflow Task States — Debugging Reference\n## Example — Branching\n\nSuppose:\n\n```text\ncheck_condition = success\npath_a_task     = success\npath_b_task     = skipped\n```\n\nThis may be expected behavior if the workflow selected path A.\n\nThe presence of a skipped task does not necessarily indicate a pipeline problem.\n\n---",
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "score": 0.7562318444252014,
+          "chunk_id": "chunk_9ae19cebeba2ad5f",
+          "source": "knowledge/external/airflow_task_states.md",
+          "document_type": "external_reference",
+          "h1": "Airflow Task States — Debugging Reference",
+          "h2": "skipped",
+          "h3": null,
+          "incident_name": null,
+          "text": "# Airflow Task States — Debugging Reference\n## skipped\n\nA task in the `skipped` state was intentionally not executed according to workflow logic.\n\nPossible reasons include:\n\n* branching logic selected another path\n* conditional execution\n* trigger rules\n* explicit skip behavior\n\nConceptually:\n\n```text\nworkflow decision\n        ↓\ntask not selected for execution\n        ↓\nskipped\n```\n\nA skipped task is not automatically a failure.\n\nDo not classify:\n\n```text\nskipped\n```\n\nas equivalent to:\n\n```text\nfailed\n```\n\nThe Agent should consider the DAG's dependency and branching logic when interpreting skipped tasks.\n\n---",
+          "relevant": true
+        },
+        {
+          "rank": 3,
+          "score": 0.7209703326225281,
+          "chunk_id": "chunk_991e3a0c25a91cab",
+          "source": "knowledge/external/airflow_task_states.md",
+          "document_type": "external_reference",
+          "h1": "Airflow Task States — Debugging Reference",
+          "h2": "Important Cautions",
+          "h3": "Do Not Treat skipped as failed",
+          "incident_name": null,
+          "text": "# Airflow Task States — Debugging Reference\n## Important Cautions\n### Do Not Treat skipped as failed\n\nA skipped task can be expected workflow behavior.\n\nInvestigate whether the skip was expected before classifying it as a problem.\n\n---",
+          "relevant": true
+        },
+        {
+          "rank": 4,
+          "score": 0.6918758153915405,
+          "chunk_id": "chunk_e299a97464bed912",
+          "source": "knowledge/runbooks/schema_drift.md",
+          "document_type": "runbook",
+          "h1": "Schema Drift Runbook",
+          "h2": "Step 1 — Identify the Actual Failure",
+          "h3": null,
+          "incident_name": null,
+          "text": "# Schema Drift Runbook\n## Step 1 — Identify the Actual Failure\n\nStart with the task that actually failed.\n\nFor example:\n\n```text\nvalidate_data = failed\ntransform_data = upstream_failed\nload_data = upstream_failed\n```\n\nThe validation task is the primary failure.\n\nDownstream tasks may never have processed the changed schema.\n\nDo not diagnose database schema drift from a database task that never ran.\n\n---",
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "score": 0.6695720553398132,
+          "chunk_id": "chunk_ec3e00be8a6914ba",
+          "source": "knowledge/external/airflow_task_states.md",
+          "document_type": "external_reference",
+          "h1": "Airflow Task States — Debugging Reference",
+          "h2": "Purpose",
+          "h3": null,
+          "incident_name": null,
+          "text": "# Airflow Task States — Debugging Reference\n## Purpose\n\nThis document is a concise debugging reference for the Airflow task states most relevant to pipeline failure investigation.\n\nIt focuses on:\n\n* `queued`\n* `running`\n* `success`\n* `failed`\n* `upstream_failed`\n* `skipped`\n\nThe goal is not to provide a complete Airflow state model.\n\nThe main debugging principle is:\n\n> Investigate the earliest task that actually failed before investigating downstream tasks that only reflect dependency failure.\n\n---",
+          "relevant": false
+        }
+      ],
+      "metrics": {
+        "first_relevant_rank": 1,
+        "hit_at_1": 1,
+        "hit_at_3": 1,
+        "hit_at_5": 1,
+        "rr_at_5": 1.0,
+        "precision_at_5": 0.6
+      },
+      "elapsed_seconds": 0.461
+    },
+    {
+      "id": "airflow_multiple_failures",
+      "group": "new",
+      "category": "airflow",
+      "query": "Several tasks are marked failed in the same run. How should I decide which one to investigate?",
+      "relevant_sections": [
+        {
+          "source": "knowledge/external/airflow_task_states.md",
+          "h2": "Multiple Failed Tasks",
+          "h3": null
+        },
+        {
+          "source": "knowledge/external/airflow_task_states.md",
+          "h2": "Task-State Investigation Priority",
+          "h3": null
+        },
+        {
+          "source": "knowledge/external/airflow_task_states.md",
+          "h2": "Recommended Investigation Workflow",
+          "h3": null
+        }
+      ],
+      "status": "OK",
+      "ranking": [
+        {
+          "rank": 1,
+          "score": 0.8072538375854492,
+          "chunk_id": "chunk_855d83d74f2131ca",
+          "source": "knowledge/runbooks/data_quality_failure.md",
+          "document_type": "runbook",
+          "h1": "Data Quality Failure Runbook",
+          "h2": "Step 1 — Identify the Actual Failed Task",
+          "h3": null,
+          "incident_name": null,
+          "text": "# Data Quality Failure Runbook\n## Step 1 — Identify the Actual Failed Task\n\nStart with the task that directly failed.\n\nFor example:\n\n```text\nvalidate_data = failed\ntransform_data = upstream_failed\nload_data = upstream_failed\n```\n\nThe primary investigation should begin with `validate_data`.\n\nDownstream tasks may simply reflect dependency failure.\n\nDo not treat every downstream task state as an independent data-quality incident.\n\n---",
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "score": 0.8005672693252563,
+          "chunk_id": "chunk_3333285148d2fdf1",
+          "source": "knowledge/external/airflow_task_states.md",
+          "document_type": "external_reference",
+          "h1": "Airflow Task States — Debugging Reference",
+          "h2": "Multiple Failed Tasks",
+          "h3": null,
+          "incident_name": null,
+          "text": "# Airflow Task States — Debugging Reference\n## Multiple Failed Tasks\n\nNot every DAG failure contains only one directly failed task.\n\nFor example:\n\n```text\ntask_a = failed\ntask_b = failed\ntask_c = upstream_failed\n```\n\nIn this case, both `task_a` and `task_b` may require investigation.\n\nThe Agent should use:\n\n* task dependencies\n* task start times\n* logs\n* failure timestamps\n\nto determine whether:\n\n* the failures are independent\n* one failure caused another\n* both depend on the same external problem\n\nDo not assume that every failed task represents the same root cause.\n\n---",
+          "relevant": true
+        },
+        {
+          "rank": 3,
+          "score": 0.7983119487762451,
+          "chunk_id": "chunk_4f431c720f758a20",
+          "source": "knowledge/external/airflow_task_states.md",
+          "document_type": "external_reference",
+          "h1": "Airflow Task States — Debugging Reference",
+          "h2": "Core Debugging Principle",
+          "h3": null,
+          "incident_name": null,
+          "text": "# Airflow Task States — Debugging Reference\n## Core Debugging Principle\n\nWhen task states look like:\n\n```text\ntask_A = failed\ntask_B = upstream_failed\ntask_C = upstream_failed\n```\n\nthe default investigation order should be:\n\n```text\ntask_A\n```\n\nbecause:\n\n```text\nfailed\n```\n\nusually identifies direct task failure, while:\n\n```text\nupstream_failed\n```\n\nusually identifies propagation of an upstream failure.\n\nThe central principle is:\n\n> Use Airflow task states to locate the primary failure, then use logs and runtime evidence to determine the actual root cause.",
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "score": 0.7939703464508057,
+          "chunk_id": "chunk_e299a97464bed912",
+          "source": "knowledge/runbooks/schema_drift.md",
+          "document_type": "runbook",
+          "h1": "Schema Drift Runbook",
+          "h2": "Step 1 — Identify the Actual Failure",
+          "h3": null,
+          "incident_name": null,
+          "text": "# Schema Drift Runbook\n## Step 1 — Identify the Actual Failure\n\nStart with the task that actually failed.\n\nFor example:\n\n```text\nvalidate_data = failed\ntransform_data = upstream_failed\nload_data = upstream_failed\n```\n\nThe validation task is the primary failure.\n\nDownstream tasks may never have processed the changed schema.\n\nDo not diagnose database schema drift from a database task that never ran.\n\n---",
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "score": 0.7904267311096191,
+          "chunk_id": "chunk_e97357a505b9eb1e",
+          "source": "knowledge/external/airflow_task_states.md",
+          "document_type": "external_reference",
+          "h1": "Airflow Task States — Debugging Reference",
+          "h2": "Recommended Investigation Workflow",
+          "h3": null,
+          "incident_name": null,
+          "text": "# Airflow Task States — Debugging Reference\n## Recommended Investigation Workflow\n\nWhen a DAG run is unsuccessful:\n\n```text\ninspect DAG run\n        ↓\nlist task states\n        ↓\nidentify tasks with state = failed\n        ↓\nidentify downstream upstream_failed tasks\n        ↓\ntrace dependency chain\n        ↓\ninspect logs of actual failed task\n        ↓\ninvestigate runtime evidence\n```\n\nDo not begin by reading logs from every downstream task.\n\nStart with the task that directly failed.\n\n---",
+          "relevant": true
+        }
+      ],
+      "metrics": {
+        "first_relevant_rank": 2,
+        "hit_at_1": 0,
+        "hit_at_3": 1,
+        "hit_at_5": 1,
+        "rr_at_5": 0.5,
+        "precision_at_5": 0.4
+      },
+      "elapsed_seconds": 0.449
+    },
+    {
+      "id": "postgres_auth",
+      "group": "new",
+      "category": "postgres",
+      "query": "The client gets a connection refused error. Is resetting the database password the right first step?",
+      "relevant_sections": [
+        {
+          "source": "knowledge/runbooks/postgres_connection_failure.md",
+          "h2": "Common Symptoms",
+          "h3": "Connection Refused"
+        },
+        {
+          "source": "knowledge/runbooks/postgres_connection_failure.md",
+          "h2": "Important Cautions",
+          "h3": "Connection Failure Is Not Authentication Failure"
+        },
+        {
+          "source": "knowledge/runbooks/postgres_connection_failure.md",
+          "h2": "Common Symptoms",
+          "h3": "Authentication Failure"
+        }
+      ],
+      "status": "OK",
+      "ranking": [
+        {
+          "rank": 1,
+          "score": 0.7720664739608765,
+          "chunk_id": "chunk_27b7f1d164bff015",
+          "source": "knowledge/runbooks/postgres_connection_failure.md",
+          "document_type": "runbook",
+          "h1": "PostgreSQL Connection Failure Runbook",
+          "h2": "Common Symptoms",
+          "h3": "Connection Refused",
+          "incident_name": null,
+          "text": "# PostgreSQL Connection Failure Runbook\n## Common Symptoms\n### Connection Refused\n\nTypical messages include:\n\n```text\nconnection refused\n```\n\nor:\n\n```text\ncould not connect to server\n```\n\nA refusal usually means the client reached the target host but no service accepted the connection on the requested address and port.\n\nPossible causes include:\n\n* PostgreSQL is not running.\n* PostgreSQL is still starting.\n* The configured port is incorrect.\n* The client is using the wrong network address.\n* PostgreSQL is not listening on the expected interface.\n* Container and host networking addresses have been confused.\n\nA connection refusal does **not** by itself indicate an incorrect password.\n\n---",
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "score": 0.7552238702774048,
+          "chunk_id": "chunk_4f3bd43ce9a0d4f6",
+          "source": "knowledge/runbooks/postgres_connection_failure.md",
+          "document_type": "runbook",
+          "h1": "PostgreSQL Connection Failure Runbook",
+          "h2": "Common Root-Cause Categories",
+          "h3": "Database Service Unavailable",
+          "incident_name": null,
+          "text": "# PostgreSQL Connection Failure Runbook\n## Common Root-Cause Categories\n### Database Service Unavailable\n\nThe PostgreSQL process or service may not be running.\n\nEvidence may include:\n\n* connection refused\n* database container or service stopped\n* health checks failing\n* startup logs showing termination or failure\n\nRecommended response:\n\n1. Confirm whether the database service is running.\n2. Inspect service or container health.\n3. Inspect PostgreSQL startup logs when available.\n4. Restore the database service before changing client configuration.\n\n---",
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "score": 0.7513375282287598,
+          "chunk_id": "chunk_612d337750770529",
+          "source": "knowledge/runbooks/postgres_connection_failure.md",
+          "document_type": "runbook",
+          "h1": "PostgreSQL Connection Failure Runbook",
+          "h2": "Evidence-Based Diagnosis",
+          "h3": null,
+          "incident_name": null,
+          "text": "# PostgreSQL Connection Failure Runbook\n## Evidence-Based Diagnosis\n\nA PostgreSQL connection symptom should not be treated as a complete root cause.\n\nFor example:\n\n```text\nEvidence:\nconnection refused\n```\n\nsupports:\n\n```text\nThe client could not establish a TCP connection to the configured database endpoint.\n```\n\nIt does **not** by itself prove:\n\n```text\nthe password is wrong\n```\n\nor:\n\n```text\nthe hostname is wrong\n```\n\nor:\n\n```text\nthe database service is stopped\n```\n\nAdditional runtime evidence is required to distinguish these possibilities.\n\nPrefer conclusions such as:\n\n```text\nThe connection failed because the application was configured with an address\nthat was not reachable from its current network context.\n```\n\nonly when configuration and connectivity evidence support that statement.\n\nWhen evidence is incomplete, report the remaining possibilities and recommend the next investigation step instead of guessing.\n\n---",
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "score": 0.7391259074211121,
+          "chunk_id": "chunk_736be465636cb56c",
+          "source": "knowledge/runbooks/postgres_connection_failure.md",
+          "document_type": "runbook",
+          "h1": "PostgreSQL Connection Failure Runbook",
+          "h2": "Important Cautions",
+          "h3": "Connection Failure Is Not Authentication Failure",
+          "incident_name": null,
+          "text": "# PostgreSQL Connection Failure Runbook\n## Important Cautions\n### Connection Failure Is Not Authentication Failure\n\nThese failure classes occur at different stages.\n\nA simplified connection sequence is:\n\n```text\nresolve host\n    ↓\nreach host and port\n    ↓\nestablish connection\n    ↓\nauthenticate\n    ↓\naccess database\n```\n\nA failure early in this sequence should not automatically be explained by a problem that occurs later.\n\nFor example:\n\n```text\nconnection refused\n```\n\ndoes not normally provide evidence of:\n\n```text\nwrong password\n```\n\nbecause authentication may never have been attempted.\n\n---",
+          "relevant": true
+        },
+        {
+          "rank": 5,
+          "score": 0.7383092641830444,
+          "chunk_id": "chunk_52274a032be2d881",
+          "source": "knowledge/runbooks/postgres_connection_failure.md",
+          "document_type": "runbook",
+          "h1": "PostgreSQL Connection Failure Runbook",
+          "h2": "Investigation Workflow",
+          "h3": null,
+          "incident_name": null,
+          "text": "# PostgreSQL Connection Failure Runbook\n## Investigation Workflow\n\nUse the following sequence to avoid jumping prematurely to a root cause.\n\n```text\ninspect original error\n        ↓\nidentify the failing task or application\n        ↓\nclassify the error type\n        ↓\ncheck database service availability\n        ↓\nretrieve current connection configuration\n        ↓\nverify hostname and port for the current network context\n        ↓\ntest network reachability\n        ↓\nif the server is reached, investigate authentication\n        ↓\nconfirm root cause using runtime evidence\n```",
+          "relevant": false
+        }
+      ],
+      "metrics": {
+        "first_relevant_rank": 1,
+        "hit_at_1": 1,
+        "hit_at_3": 1,
+        "hit_at_5": 1,
+        "rr_at_5": 1.0,
+        "precision_at_5": 0.4
+      },
+      "elapsed_seconds": 0.506
+    },
+    {
+      "id": "postgres_dns",
+      "group": "new",
+      "category": "postgres",
+      "query": "The application cannot resolve the database server name. What should I verify?",
+      "relevant_sections": [
+        {
+          "source": "knowledge/runbooks/postgres_connection_failure.md",
+          "h2": "Common Symptoms",
+          "h3": "Hostname Resolution Failure"
+        },
+        {
+          "source": "knowledge/runbooks/postgres_connection_failure.md",
+          "h2": "Common Root-Cause Categories",
+          "h3": "Incorrect Hostname"
+        },
+        {
+          "source": "knowledge/runbooks/postgres_connection_failure.md",
+          "h2": "Investigation Workflow",
+          "h3": "Step 4 — Retrieve Current Connection Configuration"
+        }
+      ],
+      "status": "OK",
+      "ranking": [
+        {
+          "rank": 1,
+          "score": 0.730573832988739,
+          "chunk_id": "chunk_d20b4431c2dbcc54",
+          "source": "knowledge/runbooks/postgres_connection_failure.md",
+          "document_type": "runbook",
+          "h1": "PostgreSQL Connection Failure Runbook",
+          "h2": "Investigation Workflow",
+          "h3": "Step 5 — Verify Network Context",
+          "incident_name": null,
+          "text": "# PostgreSQL Connection Failure Runbook\n## Investigation Workflow\n### Step 5 — Verify Network Context\n\nDetermine the relationship between the application and PostgreSQL.\n\nQuestions include:\n\n* Is the application running on the host or in a container?\n* Is PostgreSQL running on the host or in a container?\n* Are both services on the same container network?\n* Is the application using a host-side address from inside a container?\n* Is it using a container-only service name from the host?\n* Is the configured port internal or host-published?\n\nThis step is especially important when the error is `connection refused` or a hostname resolution failure.\n\n---",
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "score": 0.7302213907241821,
+          "chunk_id": "chunk_016d11c06c018b43",
+          "source": "knowledge/runbooks/postgres_connection_failure.md",
+          "document_type": "runbook",
+          "h1": "PostgreSQL Connection Failure Runbook",
+          "h2": "Investigation Workflow",
+          "h3": "Step 6 — Test Reachability",
+          "incident_name": null,
+          "text": "# PostgreSQL Connection Failure Runbook\n## Investigation Workflow\n### Step 6 — Test Reachability\n\nVerify whether the application environment can reach the configured database host and port.\n\nInterpret the result carefully:\n\n```text\nhost cannot be resolved\n→ investigate hostname or service discovery\n```\n\n```text\nhost resolves but connection times out\n→ investigate routing, network policy, or availability\n```\n\n```text\nconnection is immediately refused\n→ investigate service availability, listening port, or incorrect address\n```\n\n```text\nserver responds with authentication error\n→ network connectivity is probably working; investigate authentication\n```\n\n---",
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "score": 0.7246806621551514,
+          "chunk_id": "chunk_118a0d8c145c17e7",
+          "source": "knowledge/runbooks/postgres_connection_failure.md",
+          "document_type": "runbook",
+          "h1": "PostgreSQL Connection Failure Runbook",
+          "h2": "Common Symptoms",
+          "h3": "Hostname Resolution Failure",
+          "incident_name": null,
+          "text": "# PostgreSQL Connection Failure Runbook\n## Common Symptoms\n### Hostname Resolution Failure\n\nTypical messages may indicate:\n\n```text\nname or service not known\n```\n\n```text\ntemporary failure in name resolution\n```\n\n```text\ncould not translate host name\n```\n\nPossible causes include:\n\n* incorrect hostname\n* unavailable DNS or container service discovery\n* the application is running in a different network context than expected\n* a hostname valid in one environment is being reused in another\n\nVerify the hostname from the current environment configuration rather than assuming a previously used value is correct.\n\n---",
+          "relevant": true
+        },
+        {
+          "rank": 4,
+          "score": 0.7139498591423035,
+          "chunk_id": "chunk_64ffb1d80e2e2b4c",
+          "source": "knowledge/runbooks/postgres_connection_failure.md",
+          "document_type": "runbook",
+          "h1": "PostgreSQL Connection Failure Runbook",
+          "h2": "Common Root-Cause Categories",
+          "h3": "Incorrect Hostname",
+          "incident_name": null,
+          "text": "# PostgreSQL Connection Failure Runbook\n## Common Root-Cause Categories\n### Incorrect Hostname\n\nThe configured hostname may not identify the PostgreSQL service from the application's current execution environment.\n\nPossible causes include:\n\n* stale configuration\n* hostname copied from another deployment\n* host/container addressing confusion\n* service discovery configuration changed\n\nRecommended response:\n\n1. Retrieve the current environment configuration.\n2. Determine where the application is running.\n3. Determine where PostgreSQL is running.\n4. Verify that the configured hostname is valid from the application's network context.\n\nDo not recommend a specific replacement hostname based only on historical examples.\n\n---",
+          "relevant": true
+        },
+        {
+          "rank": 5,
+          "score": 0.7135452032089233,
+          "chunk_id": "chunk_2a8c0bdba7f698ce",
+          "source": "knowledge/runbooks/postgres_connection_failure.md",
+          "document_type": "runbook",
+          "h1": "PostgreSQL Connection Failure Runbook",
+          "h2": "Common Root-Cause Categories",
+          "h3": "Container Networking Confusion",
+          "incident_name": null,
+          "text": "# PostgreSQL Connection Failure Runbook\n## Common Root-Cause Categories\n### Container Networking Confusion\n\nApplications running on the host and applications running inside containers may require different database addresses.\n\nA database address is meaningful only from a particular network context.\n\n#### Container-to-Container Communication\n\nWhen an application and PostgreSQL run in containers on the same managed network, communication commonly uses:\n\n```text\nservice name + container port\n```\n\nThe published host port may not be the correct address for container-to-container communication.\n\n#### Host-to-Container Communication\n\nWhen an application runs directly on the host and PostgreSQL runs inside a container, communication commonly uses:\n\n```text\nhost-accessible address + published host port\n```\n\nThe container's internal service name may not be resolvable from the host.\n\nThese are general networking patterns, not fixed deployment rules.\n\n**Always retrieve the current environment configuration before recommending a specific hostname or port.**\n\n---",
+          "relevant": false
+        }
+      ],
+      "metrics": {
+        "first_relevant_rank": 3,
+        "hit_at_1": 0,
+        "hit_at_3": 1,
+        "hit_at_5": 1,
+        "rr_at_5": 0.3333333333333333,
+        "precision_at_5": 0.4
+      },
+      "elapsed_seconds": 0.523
+    },
+    {
+      "id": "postgres_readiness",
+      "group": "new",
+      "category": "postgres",
+      "query": "The database container just started and the first connection attempt failed, although subsequent attempts might succeed. What should I check?",
+      "relevant_sections": [
+        {
+          "source": "knowledge/runbooks/postgres_connection_failure.md",
+          "h2": "Common Root-Cause Categories",
+          "h3": "Database Still Starting"
+        },
+        {
+          "source": "knowledge/runbooks/postgres_connection_failure.md",
+          "h2": "Recommended Actions by Root-Cause Category",
+          "h3": "Database Still Starting"
+        },
+        {
+          "source": "knowledge/runbooks/postgres_connection_failure.md",
+          "h2": "Investigation Workflow",
+          "h3": "Step 3 — Check Database Availability"
+        }
+      ],
+      "status": "OK",
+      "ranking": [
+        {
+          "rank": 1,
+          "score": 0.7583119869232178,
+          "chunk_id": "chunk_af82b044c1d861b1",
+          "source": "knowledge/runbooks/postgres_connection_failure.md",
+          "document_type": "runbook",
+          "h1": "PostgreSQL Connection Failure Runbook",
+          "h2": "Common Root-Cause Categories",
+          "h3": "Database Still Starting",
+          "incident_name": null,
+          "text": "# PostgreSQL Connection Failure Runbook\n## Common Root-Cause Categories\n### Database Still Starting\n\nA pipeline may attempt to connect before PostgreSQL has finished initialization.\n\nEvidence may include:\n\n* failures immediately after environment startup\n* later connection attempts succeeding without configuration changes\n* database health checks initially reporting unhealthy or starting\n\nRecommended response:\n\n* confirm database readiness\n* use readiness or health checks where appropriate\n* ensure dependent services do not assume PostgreSQL is immediately available\n\nDo not classify a startup race as a credential problem without authentication evidence.\n\n---",
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "score": 0.7561767101287842,
+          "chunk_id": "chunk_2a8c0bdba7f698ce",
+          "source": "knowledge/runbooks/postgres_connection_failure.md",
+          "document_type": "runbook",
+          "h1": "PostgreSQL Connection Failure Runbook",
+          "h2": "Common Root-Cause Categories",
+          "h3": "Container Networking Confusion",
+          "incident_name": null,
+          "text": "# PostgreSQL Connection Failure Runbook\n## Common Root-Cause Categories\n### Container Networking Confusion\n\nApplications running on the host and applications running inside containers may require different database addresses.\n\nA database address is meaningful only from a particular network context.\n\n#### Container-to-Container Communication\n\nWhen an application and PostgreSQL run in containers on the same managed network, communication commonly uses:\n\n```text\nservice name + container port\n```\n\nThe published host port may not be the correct address for container-to-container communication.\n\n#### Host-to-Container Communication\n\nWhen an application runs directly on the host and PostgreSQL runs inside a container, communication commonly uses:\n\n```text\nhost-accessible address + published host port\n```\n\nThe container's internal service name may not be resolvable from the host.\n\nThese are general networking patterns, not fixed deployment rules.\n\n**Always retrieve the current environment configuration before recommending a specific hostname or port.**\n\n---",
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "score": 0.7377352714538574,
+          "chunk_id": "chunk_94a03ada0c77ed46",
+          "source": "knowledge/incidents/historical_incidents.md",
+          "document_type": "historical_incident",
+          "h1": "Retrieval Guidance",
+          "h2": null,
+          "h3": "Database Connection Addressing Problem",
+          "incident_name": null,
+          "text": "# Retrieval Guidance\n### Database Connection Addressing Problem\n\nRelevant to queries involving:\n\n* connection refused\n* PostgreSQL connectivity\n* Docker networking\n* host vs container address\n* container-to-container communication\n\nRetrieved incidents should be used as investigation context, not as direct proof of the current root cause.\n\n---",
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "score": 0.7358903288841248,
+          "chunk_id": "chunk_ce5cfd04d68385c4",
+          "source": "knowledge/runbooks/postgres_connection_failure.md",
+          "document_type": "runbook",
+          "h1": "PostgreSQL Connection Failure Runbook",
+          "h2": "Recommended Actions by Root-Cause Category",
+          "h3": "Database Still Starting",
+          "incident_name": null,
+          "text": "# PostgreSQL Connection Failure Runbook\n## Recommended Actions by Root-Cause Category\n### Database Still Starting\n\n* wait for database readiness before dependent tasks connect\n* use health or readiness checks where supported\n* correct service startup ordering when repeated startup races occur\n\n---",
+          "relevant": true
+        },
+        {
+          "rank": 5,
+          "score": 0.7315041422843933,
+          "chunk_id": "chunk_016d11c06c018b43",
+          "source": "knowledge/runbooks/postgres_connection_failure.md",
+          "document_type": "runbook",
+          "h1": "PostgreSQL Connection Failure Runbook",
+          "h2": "Investigation Workflow",
+          "h3": "Step 6 — Test Reachability",
+          "incident_name": null,
+          "text": "# PostgreSQL Connection Failure Runbook\n## Investigation Workflow\n### Step 6 — Test Reachability\n\nVerify whether the application environment can reach the configured database host and port.\n\nInterpret the result carefully:\n\n```text\nhost cannot be resolved\n→ investigate hostname or service discovery\n```\n\n```text\nhost resolves but connection times out\n→ investigate routing, network policy, or availability\n```\n\n```text\nconnection is immediately refused\n→ investigate service availability, listening port, or incorrect address\n```\n\n```text\nserver responds with authentication error\n→ network connectivity is probably working; investigate authentication\n```\n\n---",
+          "relevant": false
+        }
+      ],
+      "metrics": {
+        "first_relevant_rank": 1,
+        "hit_at_1": 1,
+        "hit_at_3": 1,
+        "hit_at_5": 1,
+        "rr_at_5": 1.0,
+        "precision_at_5": 0.4
+      },
+      "elapsed_seconds": 0.523
+    },
+    {
+      "id": "schema_missing",
+      "group": "new",
+      "category": "schema",
+      "query": "An input file no longer has a column that our contract declares required. How do I verify the mismatch?",
+      "relevant_sections": [
+        {
+          "source": "knowledge/runbooks/schema_drift.md",
+          "h2": "Typical Symptoms",
+          "h3": "Missing Required Column"
+        },
+        {
+          "source": "knowledge/runbooks/schema_drift.md",
+          "h2": "Step 5 — Compare Actual and Expected Schema",
+          "h3": null
+        },
+        {
+          "source": "knowledge/runbooks/data_quality_failure.md",
+          "h2": "Step 4 — Retrieve the Declared Contract",
+          "h3": null
+        }
+      ],
+      "status": "OK",
+      "ranking": [
+        {
+          "rank": 1,
+          "score": 0.7632704973220825,
+          "chunk_id": "chunk_d538666b5bc26e23",
+          "source": "knowledge/runbooks/schema_drift.md",
+          "document_type": "runbook",
+          "h1": "Schema Drift Runbook",
+          "h2": "Typical Symptoms",
+          "h3": "Missing Required Column",
+          "incident_name": null,
+          "text": "# Schema Drift Runbook\n## Typical Symptoms\n### Missing Required Column\n\nTypical validation errors include:\n\n```text\nmissing required column\n```\n\nor:\n\n```text\nexpected column not found\n```\n\nPossible causes include:\n\n* upstream producer stopped emitting the field\n* upstream field was renamed\n* incorrect source file was provided\n* data contract is outdated\n* upstream schema migration was incomplete\n\n---",
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "score": 0.7489572167396545,
+          "chunk_id": "chunk_09529f0c09493758",
+          "source": "knowledge/runbooks/schema_drift.md",
+          "document_type": "runbook",
+          "h1": "Schema Drift Runbook",
+          "h2": "Evidence-Based Diagnosis",
+          "h3": null,
+          "incident_name": null,
+          "text": "# Schema Drift Runbook\n## Evidence-Based Diagnosis\n\nA schema mismatch describes a conflict between expectations.\n\nIt does not automatically identify which side is incorrect.\n\nFor example:\n\n```text\nExpected:\nidentifier = integer\n\nObserved:\nidentifier = string\n```\n\nsupports:\n\n```text\nThe observed input does not match the currently declared datatype.\n```\n\nIt does not by itself prove:\n\n```text\nThe upstream producer is broken.\n```\n\nbecause the contract may be outdated.\n\nLikewise:\n\n```text\ndatabase insert rejected a string for an integer column\n```\n\ndoes not automatically prove that the input should be converted to an integer.\n\nThe intended schema must first be established.\n\nWhen evidence is incomplete, state the mismatch and identify the next information required to determine which component should change.\n\n---",
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "score": 0.742730438709259,
+          "chunk_id": "chunk_122df2d9f04fcd5f",
+          "source": "knowledge/runbooks/schema_drift.md",
+          "document_type": "runbook",
+          "h1": "Schema Drift Runbook",
+          "h2": "Step 4 — Retrieve the Declared Contract",
+          "h3": null,
+          "incident_name": null,
+          "text": "# Schema Drift Runbook\n## Step 4 — Retrieve the Declared Contract\n\nRetrieve the current dataset-specific contract or configuration.\n\nRelevant expectations may include:\n\n* required columns\n* expected datatypes\n* nullability\n* uniqueness constraints\n* accepted formats\n\nThe contract represents what the pipeline currently expects.\n\nIt does not automatically prove what the source **should** produce.\n\n---",
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "score": 0.7241253852844238,
+          "chunk_id": "chunk_a3f87b9a21f03e78",
+          "source": "knowledge/runbooks/schema_drift.md",
+          "document_type": "runbook",
+          "h1": "Schema Drift Runbook",
+          "h2": "Summary",
+          "h3": null,
+          "incident_name": null,
+          "text": "# Schema Drift Runbook\n## Summary\n\nWhen investigating schema drift:\n\n```text\nstart from the actual failure\n        ↓\ninspect the current input schema\n        ↓\nretrieve the declared contract\n        ↓\ncompare actual and expected schema\n        ↓\ninspect downstream schema when relevant\n        ↓\nidentify exactly where schemas diverged\n        ↓\ndetermine whether the change was intentional\n        ↓\nfix the component that is inconsistent with the intended schema\n```\n\nThe central principle is:\n\n> A schema mismatch tells you that two system expectations disagree. It does not, by itself, tell you which expectation is wrong.",
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "score": 0.7217873334884644,
+          "chunk_id": "chunk_beca71b43f48a35a",
+          "source": "knowledge/runbooks/schema_drift.md",
+          "document_type": "runbook",
+          "h1": "Schema Drift Runbook",
+          "h2": "Typical Symptoms",
+          "h3": "Unexpected New Column",
+          "incident_name": null,
+          "text": "# Schema Drift Runbook\n## Typical Symptoms\n### Unexpected New Column\n\nA source may begin emitting a field that is not present in the declared contract.\n\nPossible causes include:\n\n* intentional upstream schema evolution\n* producer deployment introduced a new field\n* wrong dataset or file version\n* contract was not updated\n\nAn additional column is not always harmful.\n\nDetermine whether downstream systems:\n\n* ignore unknown fields safely\n* require strict schema equality\n* need the new field\n* must update storage or transformation logic\n\n---",
+          "relevant": false
+        }
+      ],
+      "metrics": {
+        "first_relevant_rank": 1,
+        "hit_at_1": 1,
+        "hit_at_3": 1,
+        "hit_at_5": 1,
+        "rr_at_5": 1.0,
+        "precision_at_5": 0.2
+      },
+      "elapsed_seconds": 0.523
+    },
+    {
+      "id": "schema_evolution",
+      "group": "new",
+      "category": "schema",
+      "query": "An upstream producer deliberately changes a field representation. Do we simply reject all new records or coordinate a migration?",
+      "relevant_sections": [
+        {
+          "source": "knowledge/runbooks/schema_drift.md",
+          "h2": "Step 8 — Determine Whether the Change Was Intentional",
+          "h3": "Intentional Schema Evolution"
+        },
+        {
+          "source": "knowledge/runbooks/schema_drift.md",
+          "h2": "Common Root-Cause Categories",
+          "h3": "Coordinated Schema Migration Was Incomplete"
+        },
+        {
+          "source": "knowledge/runbooks/schema_drift.md",
+          "h2": "Important Cautions",
+          "h3": "New Data Is Not Automatically Wrong"
+        },
+        {
+          "source": "knowledge/incidents/historical_incidents.md",
+          "incident_name": "Incident 1 — Identifier Datatype Change"
+        }
+      ],
+      "status": "OK",
+      "ranking": [
+        {
+          "rank": 1,
+          "score": 0.771973729133606,
+          "chunk_id": "chunk_a8f5654bb601fd74",
+          "source": "knowledge/runbooks/schema_drift.md",
+          "document_type": "runbook",
+          "h1": "Schema Drift Runbook",
+          "h2": "Recommended Actions",
+          "h3": "Fix the Upstream Producer",
+          "incident_name": null,
+          "text": "# Schema Drift Runbook\n## Recommended Actions\n### Fix the Upstream Producer\n\nUse when the incoming change was unintended.\n\nPossible actions include:\n\n* restore the required field\n* restore expected datatype\n* correct serialization\n* correct field naming\n* stop emitting malformed schema variants\n\nAfter correction:\n\n* regenerate or resend affected data when appropriate\n* rerun validation\n* confirm downstream compatibility\n\n---",
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "score": 0.7679508924484253,
+          "chunk_id": "chunk_1496ef0d80027f6f",
+          "source": "knowledge/runbooks/schema_drift.md",
+          "document_type": "runbook",
+          "h1": "Schema Drift Runbook",
+          "h2": "Step 8 — Determine Whether the Change Was Intentional",
+          "h3": "Accidental Change",
+          "incident_name": null,
+          "text": "# Schema Drift Runbook\n## Step 8 — Determine Whether the Change Was Intentional\n### Accidental Change\n\nThe producer no longer matches the intended contract.\n\nRecommended direction:\n\n```text\nfix upstream producer\n```",
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "score": 0.7650979161262512,
+          "chunk_id": "chunk_7a6723c78db31d0b",
+          "source": "knowledge/runbooks/schema_drift.md",
+          "document_type": "runbook",
+          "h1": "Schema Drift Runbook",
+          "h2": "Common Root-Cause Categories",
+          "h3": "Upstream Producer Changed Unexpectedly",
+          "incident_name": null,
+          "text": "# Schema Drift Runbook\n## Common Root-Cause Categories\n### Upstream Producer Changed Unexpectedly\n\nThe producer changed the structure or representation of data without a coordinated downstream update.\n\nExamples include:\n\n* removing a required field\n* renaming a field\n* changing identifier representation\n* changing numeric values to strings\n* changing timestamp format\n\nEvidence may include:\n\n* recent data differs from previous valid data\n* declared contract still describes the old structure\n* downstream systems have not changed\n* failures begin after an upstream deployment or source change\n\nRecommended response:\n\n* restore the expected upstream representation when the change was unintended\n* coordinate a schema migration when the change was intentional\n\n---",
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "score": 0.762205183506012,
+          "chunk_id": "chunk_f4a15402a1053567",
+          "source": "knowledge/runbooks/schema_drift.md",
+          "document_type": "runbook",
+          "h1": "Schema Drift Runbook",
+          "h2": "Typical Symptoms",
+          "h3": "Datatype Change",
+          "incident_name": null,
+          "text": "# Schema Drift Runbook\n## Typical Symptoms\n### Datatype Change\n\nTypical errors include:\n\n```text\nexpected integer but received string\n```\n\n```text\ncannot cast value to numeric type\n```\n\n```text\ninvalid input syntax for type integer\n```\n\nDatatype drift may occur even when the logical value has not changed.\n\nFor example, an identifier may change from:\n\n```text\n12345\n```\n\nto:\n\n```text\nID-12345\n```\n\nThis is not merely a casting failure. It may indicate that the producer has changed the semantic representation of the field.\n\nInvestigate whether the change is:\n\n* accidental formatting\n* intentional representation change\n* inconsistent records\n* incorrect contract assumptions\n\n---",
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "score": 0.7621639370918274,
+          "chunk_id": "chunk_0db12b2590e14bae",
+          "source": "knowledge/runbooks/schema_drift.md",
+          "document_type": "runbook",
+          "h1": "Schema Drift Runbook",
+          "h2": "Step 8 — Determine Whether the Change Was Intentional",
+          "h3": null,
+          "incident_name": null,
+          "text": "# Schema Drift Runbook\n## Step 8 — Determine Whether the Change Was Intentional\n\nThis is a critical decision.\n\nAsk:\n\n* Did the upstream producer intentionally introduce the change?\n* Was there a planned schema migration?\n* Does current documentation or configuration describe the new format?\n* Are all new records using the new representation consistently?\n* Did only a small number of malformed records change?\n* Should downstream consumers now support the new schema?\n\nPossible outcomes:",
+          "relevant": false
+        }
+      ],
+      "metrics": {
+        "first_relevant_rank": null,
+        "hit_at_1": 0,
+        "hit_at_3": 0,
+        "hit_at_5": 0,
+        "rr_at_5": 0.0,
+        "precision_at_5": 0.0
+      },
+      "elapsed_seconds": 0.528
+    },
+    {
+      "id": "schema_downstream",
+      "group": "new",
+      "category": "schema",
+      "query": "Input validation succeeds but the target database still expects the old column type. Where should I investigate?",
+      "relevant_sections": [
+        {
+          "source": "knowledge/runbooks/schema_drift.md",
+          "h2": "Typical Symptoms",
+          "h3": "Database Schema Incompatibility"
+        },
+        {
+          "source": "knowledge/runbooks/schema_drift.md",
+          "h2": "Common Root-Cause Categories",
+          "h3": "Database Schema Is Outdated"
+        },
+        {
+          "source": "knowledge/runbooks/schema_drift.md",
+          "h2": "Step 6 — Inspect Downstream Schema When Relevant",
+          "h3": null
+        }
+      ],
+      "status": "OK",
+      "ranking": [
+        {
+          "rank": 1,
+          "score": 0.7313601970672607,
+          "chunk_id": "chunk_134562ac7f8c70da",
+          "source": "knowledge/runbooks/schema_drift.md",
+          "document_type": "runbook",
+          "h1": "Schema Drift Runbook",
+          "h2": "Typical Symptoms",
+          "h3": "Database Schema Incompatibility",
+          "incident_name": null,
+          "text": "# Schema Drift Runbook\n## Typical Symptoms\n### Database Schema Incompatibility\n\nTypical errors include:\n\n```text\ncolumn does not exist\n```\n\n```text\ninvalid input syntax for type ...\n```\n\n```text\nvalue too long for type ...\n```\n\n```text\ncannot insert value into target column\n```\n\nPossible causes include:\n\n* input schema changed while database schema did not\n* database migration was not applied\n* downstream pipeline code changed before the database\n* database schema changed while the pipeline still expects the old structure\n* coordinated migration was incomplete\n\n---",
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "score": 0.7279952764511108,
+          "chunk_id": "chunk_99458e35b6fda16f",
+          "source": "knowledge/runbooks/schema_drift.md",
+          "document_type": "runbook",
+          "h1": "Schema Drift Runbook",
+          "h2": "Step 6 — Inspect Downstream Schema When Relevant",
+          "h3": null,
+          "incident_name": null,
+          "text": "# Schema Drift Runbook\n## Step 6 — Inspect Downstream Schema When Relevant\n\nIf validation succeeds but transformation or loading fails, inspect downstream expectations.\n\nRelevant evidence may include:\n\n* transformation code expectations\n* output column names\n* target table columns\n* database column types\n* database nullability constraints\n\nExample:\n\n```text\nSource:\nidentifier = string\n\nContract:\nidentifier = string\n\nDatabase:\nidentifier = integer\n```\n\nIn this case, the divergence is between the pipeline contract and the target database schema rather than between source and contract.\n\n---",
+          "relevant": true
+        },
+        {
+          "rank": 3,
+          "score": 0.7269670963287354,
+          "chunk_id": "chunk_09529f0c09493758",
+          "source": "knowledge/runbooks/schema_drift.md",
+          "document_type": "runbook",
+          "h1": "Schema Drift Runbook",
+          "h2": "Evidence-Based Diagnosis",
+          "h3": null,
+          "incident_name": null,
+          "text": "# Schema Drift Runbook\n## Evidence-Based Diagnosis\n\nA schema mismatch describes a conflict between expectations.\n\nIt does not automatically identify which side is incorrect.\n\nFor example:\n\n```text\nExpected:\nidentifier = integer\n\nObserved:\nidentifier = string\n```\n\nsupports:\n\n```text\nThe observed input does not match the currently declared datatype.\n```\n\nIt does not by itself prove:\n\n```text\nThe upstream producer is broken.\n```\n\nbecause the contract may be outdated.\n\nLikewise:\n\n```text\ndatabase insert rejected a string for an integer column\n```\n\ndoes not automatically prove that the input should be converted to an integer.\n\nThe intended schema must first be established.\n\nWhen evidence is incomplete, state the mismatch and identify the next information required to determine which component should change.\n\n---",
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "score": 0.7154922485351562,
+          "chunk_id": "chunk_f4a15402a1053567",
+          "source": "knowledge/runbooks/schema_drift.md",
+          "document_type": "runbook",
+          "h1": "Schema Drift Runbook",
+          "h2": "Typical Symptoms",
+          "h3": "Datatype Change",
+          "incident_name": null,
+          "text": "# Schema Drift Runbook\n## Typical Symptoms\n### Datatype Change\n\nTypical errors include:\n\n```text\nexpected integer but received string\n```\n\n```text\ncannot cast value to numeric type\n```\n\n```text\ninvalid input syntax for type integer\n```\n\nDatatype drift may occur even when the logical value has not changed.\n\nFor example, an identifier may change from:\n\n```text\n12345\n```\n\nto:\n\n```text\nID-12345\n```\n\nThis is not merely a casting failure. It may indicate that the producer has changed the semantic representation of the field.\n\nInvestigate whether the change is:\n\n* accidental formatting\n* intentional representation change\n* inconsistent records\n* incorrect contract assumptions\n\n---",
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "score": 0.7150628566741943,
+          "chunk_id": "chunk_bf2ab0299ab92af9",
+          "source": "knowledge/runbooks/schema_drift.md",
+          "document_type": "runbook",
+          "h1": "Schema Drift Runbook",
+          "h2": "Common Root-Cause Categories",
+          "h3": "Database Schema Is Outdated",
+          "incident_name": null,
+          "text": "# Schema Drift Runbook\n## Common Root-Cause Categories\n### Database Schema Is Outdated\n\nThe application and source may expect a new schema while the database still uses an older structure.\n\nEvidence may include:\n\n* transformation output matches the intended new schema\n* target table lacks a required column\n* target column type is incompatible\n* expected migration was not applied\n\nRecommended response:\n\n* confirm the intended target schema\n* apply the required database migration through the normal migration process\n* verify compatibility before rerunning the pipeline\n\n---",
+          "relevant": true
+        }
+      ],
+      "metrics": {
+        "first_relevant_rank": 1,
+        "hit_at_1": 1,
+        "hit_at_3": 1,
+        "hit_at_5": 1,
+        "rr_at_5": 1.0,
+        "precision_at_5": 0.6
+      },
+      "elapsed_seconds": 0.521
+    },
+    {
+      "id": "quality_invalid_time",
+      "group": "new",
+      "category": "data_quality",
+      "query": "A few timestamps contain arbitrary text while most records parse correctly. How do I distinguish malformed data from a format migration?",
+      "relevant_sections": [
+        {
+          "source": "knowledge/runbooks/data_quality_failure.md",
+          "h2": "Special Case — Invalid Timestamp",
+          "h3": null
+        },
+        {
+          "source": "knowledge/incidents/historical_incidents.md",
+          "incident_name": "Incident 2 — Invalid Timestamp"
+        }
+      ],
+      "status": "OK",
+      "ranking": [
+        {
+          "rank": 1,
+          "score": 0.7859451770782471,
+          "chunk_id": "chunk_2868ce85c3b21d63",
+          "source": "knowledge/runbooks/data_quality_failure.md",
+          "document_type": "runbook",
+          "h1": "Data Quality Failure Runbook",
+          "h2": "Special Case — Invalid Timestamp",
+          "h3": null,
+          "incident_name": null,
+          "text": "# Data Quality Failure Runbook\n## Special Case — Invalid Timestamp\n\nAn invalid timestamp may indicate:\n\n* malformed input\n* upstream formatting problem\n* mixed timestamp formats\n* source serialization bug\n* intentional format change\n* parser that no longer matches the intended format\n\nInspect the exact invalid values.\n\nFor example:\n\n```text\nmostly valid timestamps\n+\none arbitrary string\n```\n\nsuggests a different failure pattern from:\n\n```text\nevery timestamp changed to a new consistent format\n```\n\nThe first may indicate malformed records.\n\nThe second may indicate schema or format evolution.\n\n---",
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "score": 0.7589534521102905,
+          "chunk_id": "chunk_42edeac4e9748367",
+          "source": "knowledge/incidents/historical_incidents.md",
+          "document_type": "historical_incident",
+          "h1": "Incident 2 — Invalid Timestamp",
+          "h2": null,
+          "h3": null,
+          "incident_name": "Incident 2 — Invalid Timestamp",
+          "text": "# Incident 2 — Invalid Timestamp\n\n## Symptoms\n\nA validation task failed because a timestamp field contained a value that could not be parsed as a datetime.\n\nHistorical pattern:\n\n```text\nexpected:\nvalid datetime value\n\nobserved:\nnon-datetime string\n```\n\nThe pipeline reported an invalid timestamp or parsing failure.\n\n---\n\n## Root Cause\n\nThe upstream source produced an invalid timestamp representation.\n\nThe failure was traced to a serialization or formatting problem before the data reached the validation stage.\n\nThe invalid value did not represent an intended timestamp format change.\n\nIt was malformed input.\n\n---\n\n## Evidence\n\nRelevant evidence included:\n\n* the validation task failed on timestamp parsing\n* most records contained valid timestamp values\n* a subset of records contained non-datetime strings\n* the invalid values were already present in the source input\n* the declared contract still matched the intended timestamp format\n\nThe fact that valid and invalid representations were mixed within the same dataset suggested malformed records rather than coordinated schema evolution.\n\n---\n\n## Resolution\n\nThe upstream timestamp generation or serialization logic was corrected.\n\nDepending on the available authoritative data, affected records could then be:\n\n* regenerated\n* repaired\n* reprocessed\n\nThe pipeline was rerun after valid timestamp values were restored.\n\n---\n\n## Lessons\n\nAn invalid timestamp can represent several different failure patterns.\n\nFor example:\n\n```text\nsmall number of arbitrary invalid strings\n```\n\nmay indicate malformed records.\n\nIn contrast:\n\n```text\nall timestamps changed consistently to a new format\n```\n\nmay indicate intentional schema or format evolution.\n\nThe distribution of invalid values is therefore important evidence.\n\nDo not automatically modify timestamp parsing rules until the intended format is known.\n\n---",
+          "relevant": true
+        },
+        {
+          "rank": 3,
+          "score": 0.7515884637832642,
+          "chunk_id": "chunk_17cabf1fb53d3f80",
+          "source": "knowledge/incidents/historical_incidents.md",
+          "document_type": "historical_incident",
+          "h1": "Retrieval Guidance",
+          "h2": null,
+          "h3": "Invalid Timestamp",
+          "incident_name": null,
+          "text": "# Retrieval Guidance\n### Invalid Timestamp\n\nRelevant to queries involving:\n\n* invalid datetime\n* timestamp parsing\n* malformed date\n* serialization problem\n* mixed timestamp formats",
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "score": 0.7419199347496033,
+          "chunk_id": "chunk_b1a7bdc7f668b785",
+          "source": "knowledge/runbooks/data_quality_failure.md",
+          "document_type": "runbook",
+          "h1": "Data Quality Failure Runbook",
+          "h2": "Common Symptoms",
+          "h3": "Invalid Format",
+          "incident_name": null,
+          "text": "# Data Quality Failure Runbook\n## Common Symptoms\n### Invalid Format\n\nTypical errors include:\n\n```text\ninvalid datetime\n```\n\n```text\ninvalid date format\n```\n\n```text\ncould not parse value\n```\n\n```text\nmalformed value\n```\n\nPossible causes include:\n\n* incorrect serialization\n* inconsistent producer formatting\n* malformed source records\n* locale or format changes\n* source field contains a non-data placeholder\n* upstream schema or representation changed\n\nInspect representative invalid values before deciding whether the parser or the producer should change.\n\n---",
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "score": 0.7410164475440979,
+          "chunk_id": "chunk_5a6cd41d6261a596",
+          "source": "knowledge/runbooks/schema_drift.md",
+          "document_type": "runbook",
+          "h1": "Schema Drift Runbook",
+          "h2": "Typical Symptoms",
+          "h3": "Format Change",
+          "incident_name": null,
+          "text": "# Schema Drift Runbook\n## Typical Symptoms\n### Format Change\n\nA value may retain the same logical meaning but change representation.\n\nExamples include:\n\n```text\n2026-09-15\n```\n\nchanging to:\n\n```text\n09/15/2026\n```\n\nor:\n\n```text\n2026-09-15T13:30:00Z\n```\n\nchanging to another timestamp representation.\n\nPossible causes include:\n\n* serialization changes\n* localization changes\n* producer library changes\n* schema evolution\n* malformed upstream data\n\nA format change may cause parsing failures even when the underlying logical type appears unchanged.\n\n---",
+          "relevant": false
+        }
+      ],
+      "metrics": {
+        "first_relevant_rank": 1,
+        "hit_at_1": 1,
+        "hit_at_3": 1,
+        "hit_at_5": 1,
+        "rr_at_5": 1.0,
+        "precision_at_5": 0.4
+      },
+      "elapsed_seconds": 0.524
+    },
+    {
+      "id": "quality_range",
+      "group": "new",
+      "category": "data_quality",
+      "query": "A numeric field now contains values outside the declared allowed range. What should I investigate before changing the rule?",
+      "relevant_sections": [
+        {
+          "source": "knowledge/runbooks/data_quality_failure.md",
+          "h2": "Special Case — Out-of-Range Values",
+          "h3": null
+        },
+        {
+          "source": "knowledge/runbooks/data_quality_failure.md",
+          "h2": "Common Symptoms",
+          "h3": "Out-of-Range Value"
+        },
+        {
+          "source": "knowledge/runbooks/data_quality_failure.md",
+          "h2": "Important Cautions",
+          "h3": "Do Not Automatically Relax Thresholds"
+        }
+      ],
+      "status": "OK",
+      "ranking": [
+        {
+          "rank": 1,
+          "score": 0.7749704122543335,
+          "chunk_id": "chunk_d77e7ea34a41476d",
+          "source": "knowledge/runbooks/data_quality_failure.md",
+          "document_type": "runbook",
+          "h1": "Data Quality Failure Runbook",
+          "h2": "Special Case — Out-of-Range Values",
+          "h3": null,
+          "incident_name": null,
+          "text": "# Data Quality Failure Runbook\n## Special Case — Out-of-Range Values\n\nAn out-of-range failure requires distinguishing incorrect values from outdated expectations.\n\nInvestigate:\n\n* observed minimum and maximum\n* distribution of values\n* number of violations\n* unit or scale changes\n* source computation\n* current business expectation\n\nFor example, a sudden order-of-magnitude increase may indicate:\n\n```text\nunit conversion error\n```\n\nwhile a small consistent expansion may indicate:\n\n```text\nlegitimate change in expected range\n```\n\nDo not automatically clamp values or widen thresholds without understanding the cause.\n\n---",
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "score": 0.7662930488586426,
+          "chunk_id": "chunk_32f93b8352142353",
+          "source": "knowledge/runbooks/data_quality_failure.md",
+          "document_type": "runbook",
+          "h1": "Data Quality Failure Runbook",
+          "h2": "Common Symptoms",
+          "h3": "Out-of-Range Value",
+          "incident_name": null,
+          "text": "# Data Quality Failure Runbook\n## Common Symptoms\n### Out-of-Range Value\n\nTypical errors include:\n\n```text\nvalue violates numeric range\n```\n\n```text\nvalue exceeds configured maximum\n```\n\n```text\nvalue below expected minimum\n```\n\nPossible causes include:\n\n* upstream computation error\n* incorrect units\n* bad source measurement\n* parsing issue\n* corrupted data\n* legitimate new business behavior\n* threshold no longer matches requirements\n\nDo not change the allowed range merely because new data violates it.\n\nFirst determine whether the values are incorrect or the expectation has genuinely changed.\n\n---",
+          "relevant": true
+        },
+        {
+          "rank": 3,
+          "score": 0.7266075015068054,
+          "chunk_id": "chunk_c485e203596dbfeb",
+          "source": "knowledge/runbooks/data_quality_failure.md",
+          "document_type": "runbook",
+          "h1": "Data Quality Failure Runbook",
+          "h2": "Important Cautions",
+          "h3": "Do Not Automatically Relax Thresholds",
+          "incident_name": null,
+          "text": "# Data Quality Failure Runbook\n## Important Cautions\n### Do Not Automatically Relax Thresholds\n\nA spike in nulls or out-of-range values is not, by itself, evidence that the threshold is too strict.\n\nDetermine whether:\n\n```text\nthe data became incorrect\n```\n\nor:\n\n```text\nthe intended expectation genuinely changed\n```\n\nbefore updating thresholds.\n\n---",
+          "relevant": true
+        },
+        {
+          "rank": 4,
+          "score": 0.7185375690460205,
+          "chunk_id": "chunk_0c4cbc7b9099d9bb",
+          "source": "knowledge/incidents/historical_incidents.md",
+          "document_type": "historical_incident",
+          "h1": "Incident 3 — Null-Rate Spike",
+          "h2": null,
+          "h3": null,
+          "incident_name": "Incident 3 — Null-Rate Spike",
+          "text": "# Incident 3 — Null-Rate Spike\n\n## Symptoms\n\nA field that was normally populated suddenly contained a much larger proportion of null values.\n\nThe validation task reported:\n\n```text\nnull rate exceeds configured threshold\n```\n\nThe field still existed and its general schema had not changed.\n\nThe problem was a change in data completeness.\n\n---\n\n## Root Cause\n\nThe upstream data source experienced a data-quality regression that caused the field to stop being populated for a significant portion of records.\n\nThe issue was not caused by an intentionally relaxed nullability requirement.\n\nThe existing contract still represented the intended data-quality expectation.\n\n---\n\n## Evidence\n\nRelevant evidence included:\n\n* the current null rate exceeded the configured threshold\n* the affected field existed in the input\n* a large portion of records contained null values\n* previous or expected behavior indicated the field should normally be populated\n* the contract still required a lower null rate\n* the issue appeared in the current input rather than being introduced by downstream loading\n\nThe size of the increase indicated a systematic problem rather than a few isolated incomplete records.\n\n---\n\n## Resolution\n\nThe upstream source responsible for populating the field was investigated and corrected.\n\nAffected data was regenerated or reprocessed when possible.\n\nThe configured null threshold was **not** automatically increased.\n\nThe threshold would only be changed if the intended business or data-quality requirement had genuinely changed.\n\n---\n\n## Lessons\n\nA threshold violation is a symptom.\n\nIt does not automatically identify the upstream component responsible.\n\nUseful investigation questions include:\n\n* How many rows are affected?\n* Which columns are affected?\n* Did related fields become null at the same time?\n* Is the issue isolated or widespread?\n* Did an upstream enrichment or extraction process fail?\n\nA sudden null-rate increase should generally trigger investigation before threshold modification.\n\nDo not relax a threshold merely because current data violates it.\n\n---",
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "score": 0.7175756096839905,
+          "chunk_id": "chunk_f4a15402a1053567",
+          "source": "knowledge/runbooks/schema_drift.md",
+          "document_type": "runbook",
+          "h1": "Schema Drift Runbook",
+          "h2": "Typical Symptoms",
+          "h3": "Datatype Change",
+          "incident_name": null,
+          "text": "# Schema Drift Runbook\n## Typical Symptoms\n### Datatype Change\n\nTypical errors include:\n\n```text\nexpected integer but received string\n```\n\n```text\ncannot cast value to numeric type\n```\n\n```text\ninvalid input syntax for type integer\n```\n\nDatatype drift may occur even when the logical value has not changed.\n\nFor example, an identifier may change from:\n\n```text\n12345\n```\n\nto:\n\n```text\nID-12345\n```\n\nThis is not merely a casting failure. It may indicate that the producer has changed the semantic representation of the field.\n\nInvestigate whether the change is:\n\n* accidental formatting\n* intentional representation change\n* inconsistent records\n* incorrect contract assumptions\n\n---",
+          "relevant": false
+        }
+      ],
+      "metrics": {
+        "first_relevant_rank": 1,
+        "hit_at_1": 1,
+        "hit_at_3": 1,
+        "hit_at_5": 1,
+        "rr_at_5": 1.0,
+        "precision_at_5": 0.6
+      },
+      "elapsed_seconds": 0.608
+    },
+    {
+      "id": "concept_contract",
+      "group": "new",
+      "category": "architecture",
+      "query": "Which source should tell the agent the expected data types and null thresholds for the dataset currently being debugged?",
+      "relevant_sections": [
+        {
+          "source": "knowledge/concepts/system_architecture.md",
+          "h2": "Configuration and Contracts",
+          "h3": null
+        },
+        {
+          "source": "knowledge/concepts/system_architecture.md",
+          "h2": "Architectural Invariants",
+          "h3": "Dataset Expectations Must Come From Configuration"
+        },
+        {
+          "source": "knowledge/concepts/system_architecture.md",
+          "h2": "Knowledge Does Not Replace Configuration",
+          "h3": null
+        },
+        {
+          "source": "knowledge/concepts/system_architecture.md",
+          "h2": "Dataset Contract Validation",
+          "h3": null
+        }
+      ],
+      "status": "OK",
+      "ranking": [
+        {
+          "rank": 1,
+          "score": 0.8015581369400024,
+          "chunk_id": "chunk_950ba3aa10d5a694",
+          "source": "knowledge/concepts/system_architecture.md",
+          "document_type": "concept",
+          "h1": "Data Pipeline Debugging Agent — System Architecture",
+          "h2": "Dataset Contract Validation",
+          "h3": null,
+          "incident_name": null,
+          "text": "# Data Pipeline Debugging Agent — System Architecture\n## Dataset Contract Validation\n\nThe Agent can compare observed data against a declared dataset contract.\n\nA contract may define expectations such as:\n\n* required columns\n* expected types\n* nullability\n* null thresholds\n* uniqueness requirements\n* accepted formats\n* other dataset-specific constraints\n\nConceptually:\n\n```text\nactual data\n        +\ndeclared contract\n        ↓\nvalidation result\n```\n\nThe contract answers:\n\n```text\nWhat is this dataset currently expected to look like?\n```\n\nThe contract is configuration.\n\nIt is not general Knowledge Base content.\n\n---",
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "score": 0.7911046743392944,
+          "chunk_id": "chunk_5613606d7c1d0f2b",
+          "source": "knowledge/concepts/system_architecture.md",
+          "document_type": "concept",
+          "h1": "Data Pipeline Debugging Agent — System Architecture",
+          "h2": "Configuration and Contracts",
+          "h3": null,
+          "incident_name": null,
+          "text": "# Data Pipeline Debugging Agent — System Architecture\n## Configuration and Contracts\n\nConfiguration answers:\n\n> What does this dataset or deployment currently expect?\n\nDataset-specific configuration may include:\n\n* input location\n* expected columns\n* expected datatypes\n* null thresholds\n* uniqueness rules\n* target table\n* DAG identifier\n\nDeployment-specific configuration may include:\n\n* database hostname\n* database port\n* service names\n* API addresses\n* credentials\n* environment-specific paths\n\nConfiguration should come from:\n\n```text\ndataset config\nenvironment variables\ndeployment configuration\nservice configuration\nother environment-context sources\n```\n\nConfiguration should not be replaced by general Knowledge Base documents.\n\n---",
+          "relevant": true
+        },
+        {
+          "rank": 3,
+          "score": 0.7785031795501709,
+          "chunk_id": "chunk_579b2ef7042f8a1c",
+          "source": "knowledge/concepts/system_architecture.md",
+          "document_type": "concept",
+          "h1": "Data Pipeline Debugging Agent — System Architecture",
+          "h2": "Diagnosis Model",
+          "h3": "Configuration",
+          "incident_name": null,
+          "text": "# Data Pipeline Debugging Agent — System Architecture\n## Diagnosis Model\n### Configuration\n\nProvides expectations such as:\n\n```text\nthis column is required\n```\n\n```text\nthis field is expected to be unique\n```\n\n```text\nthis is the current configured database endpoint\n```",
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "score": 0.7732127904891968,
+          "chunk_id": "chunk_21e09a5dcf973522",
+          "source": "knowledge/concepts/system_architecture.md",
+          "document_type": "concept",
+          "h1": "Data Pipeline Debugging Agent — System Architecture",
+          "h2": "Data Inspection Tools",
+          "h3": null,
+          "incident_name": null,
+          "text": "# Data Pipeline Debugging Agent — System Architecture\n## Data Inspection Tools\n\nData tools inspect the current input dataset.\n\nThey may provide information such as:\n\n* current columns\n* row count\n* observed datatypes\n* null counts\n* null rates\n* uniqueness statistics\n* representative values\n* malformed records\n\nThese tools answer:\n\n```text\nWhat does the current data actually look like?\n```\n\nThis information is runtime evidence.\n\nIt should not be replaced by assumptions from historical incidents or general documentation.\n\n---",
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "score": 0.770856499671936,
+          "chunk_id": "chunk_d4ac79968409348f",
+          "source": "knowledge/concepts/system_architecture.md",
+          "document_type": "concept",
+          "h1": "Data Pipeline Debugging Agent — System Architecture",
+          "h2": "Core Conceptual Separation",
+          "h3": null,
+          "incident_name": null,
+          "text": "# Data Pipeline Debugging Agent — System Architecture\n## Core Conceptual Separation\n\nThe Agent should maintain the following separation:\n\n```text\nRuntime Evidence\n= what is happening now\n```\n\n```text\nConfiguration / Contract\n= what this dataset or environment expects\n```\n\n```text\nKnowledge Base\n= stable information that helps interpret evidence\n```\n\nThese information sources have different roles.\n\nThey should not be merged into a single source of truth.\n\n---",
+          "relevant": false
+        }
+      ],
+      "metrics": {
+        "first_relevant_rank": 1,
+        "hit_at_1": 1,
+        "hit_at_3": 1,
+        "hit_at_5": 1,
+        "rr_at_5": 1.0,
+        "precision_at_5": 0.4
+      },
+      "elapsed_seconds": 0.458
+    },
+    {
+      "id": "concept_evidence",
+      "group": "new",
+      "category": "architecture",
+      "query": "A retrieved incident suggests a likely cause but no log or current data confirms it. Can the agent report that cause as established?",
+      "relevant_sections": [
+        {
+          "source": "knowledge/concepts/system_architecture.md",
+          "h2": "Evidence Before Knowledge",
+          "h3": null
+        },
+        {
+          "source": "knowledge/concepts/system_architecture.md",
+          "h2": "Architectural Invariants",
+          "h3": "Root Cause Must Be Evidence-Based"
+        },
+        {
+          "source": "knowledge/concepts/system_architecture.md",
+          "h2": "Knowledge Retrieval Is a Tool, Not the Source of Truth",
+          "h3": null
+        },
+        {
+          "source": "knowledge/concepts/system_architecture.md",
+          "h2": "Knowledge Does Not Replace Runtime State",
+          "h3": null
+        }
+      ],
+      "status": "OK",
+      "ranking": [
+        {
+          "rank": 1,
+          "score": 0.7749155759811401,
+          "chunk_id": "chunk_1535ee63434dd657",
+          "source": "knowledge/incidents/historical_incidents.md",
+          "document_type": "historical_incident",
+          "h1": "Core Principles",
+          "h2": null,
+          "h3": null,
+          "incident_name": null,
+          "text": "# Core Principles\n\nHistorical incident knowledge should preserve the following rules:\n\n```text\npast similarity\n≠\ncurrent proof\n```\n\n```text\nhistorical configuration\n≠\ncurrent configuration\n```\n\n```text\nhistorical resolution\n≠\nautomatic current remediation\n```\n\n```text\nhistorical pattern\n→\ncurrent hypothesis\n→\nruntime verification\n```\n\nThe central principle is:\n\n> Historical incidents provide precedent for how failures can occur. The current root cause must still be established using current runtime evidence and current configuration.",
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "score": 0.7658010125160217,
+          "chunk_id": "chunk_1affa883e83c756e",
+          "source": "knowledge/incidents/historical_incidents.md",
+          "document_type": "historical_incident",
+          "h1": "Using Historical Incidents During Diagnosis",
+          "h2": null,
+          "h3": null,
+          "incident_name": null,
+          "text": "# Using Historical Incidents During Diagnosis\n\nHistorical incidents should be treated as precedent.\n\nA useful reasoning flow is:\n\n```text\ncurrent runtime evidence\n        ↓\nretrieve similar historical incident\n        ↓\nextract possible failure pattern\n        ↓\ninspect current evidence for that pattern\n        ↓\nconfirm or reject hypothesis\n```\n\nAvoid:\n\n```text\nhistorical incident looks similar\n        ↓\nassume identical root cause\n```\n\nSimilarity is not proof.\n\n---",
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "score": 0.765238344669342,
+          "chunk_id": "chunk_285b4ede161892d9",
+          "source": "knowledge/incidents/historical_incidents.md",
+          "document_type": "historical_incident",
+          "h1": "Using Historical Incidents During Diagnosis",
+          "h2": "Bad Use of Historical Data-Quality Knowledge",
+          "h3": null,
+          "incident_name": null,
+          "text": "# Using Historical Incidents During Diagnosis\n## Bad Use of Historical Data-Quality Knowledge\n\nCurrent evidence:\n\n```text\nduplicate identifier detected\n```\n\nHistorical incident:\n\n```text\nprevious incident was caused by retry behavior\n```\n\nBad reasoning:\n\n```text\ncurrent incident must also be caused by retries\n```\n\nOther causes remain possible until supported by current evidence.\n\n---",
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "score": 0.7612781524658203,
+          "chunk_id": "chunk_ad16f383a326d0f4",
+          "source": "knowledge/concepts/system_architecture.md",
+          "document_type": "concept",
+          "h1": "Data Pipeline Debugging Agent — System Architecture",
+          "h2": "Knowledge Does Not Replace Runtime State",
+          "h3": null,
+          "incident_name": null,
+          "text": "# Data Pipeline Debugging Agent — System Architecture\n## Knowledge Does Not Replace Runtime State\n\nA historical incident may say:\n\n```text\nA previous pipeline failure was caused by duplicate records from an upstream retry.\n```\n\nThat does not prove that a current duplicate incident has the same cause.\n\nCurrent runtime tools must inspect the current data and pipeline state.\n\nThe correct relationship is:\n\n```text\nhistorical incident\n        ↓\npossible hypothesis\n        ↓\nruntime investigation\n        ↓\nconfirm or reject\n```\n\n---",
+          "relevant": true
+        },
+        {
+          "rank": 5,
+          "score": 0.7533794641494751,
+          "chunk_id": "chunk_ce3ac62bffb09dce",
+          "source": "knowledge/concepts/system_architecture.md",
+          "document_type": "concept",
+          "h1": "Data Pipeline Debugging Agent — System Architecture",
+          "h2": "Root Cause",
+          "h3": null,
+          "incident_name": null,
+          "text": "# Data Pipeline Debugging Agent — System Architecture\n## Root Cause\n\nThe `Root Cause` section should describe the strongest causal explanation supported by evidence.\n\nA good root cause is specific enough to explain the failure.\n\nFor example:\n\n```text\nThe input dataset no longer contains a column required by the current contract.\n```\n\nThis is stronger than:\n\n```text\nThe data is bad.\n```\n\nBut if the upstream cause is not yet proven, the Agent should not overstate it.\n\nFor example, avoid claiming:\n\n```text\nThe producer deployment removed the column.\n```\n\nunless runtime or historical evidence supports that conclusion.\n\n---",
+          "relevant": false
+        }
+      ],
+      "metrics": {
+        "first_relevant_rank": 4,
+        "hit_at_1": 0,
+        "hit_at_3": 0,
+        "hit_at_5": 1,
+        "rr_at_5": 0.25,
+        "precision_at_5": 0.2
+      },
+      "elapsed_seconds": 0.512
+    },
+    {
+      "id": "incident_timestamp",
+      "group": "new",
+      "category": "incident",
+      "query": "Find the previous example where timestamp serialization produced invalid strings in otherwise valid input.",
+      "relevant_sections": [
+        {
+          "source": "knowledge/incidents/historical_incidents.md",
+          "incident_name": "Incident 2 — Invalid Timestamp"
+        }
+      ],
+      "status": "OK",
+      "ranking": [
+        {
+          "rank": 1,
+          "score": 0.7971308827400208,
+          "chunk_id": "chunk_42edeac4e9748367",
+          "source": "knowledge/incidents/historical_incidents.md",
+          "document_type": "historical_incident",
+          "h1": "Incident 2 — Invalid Timestamp",
+          "h2": null,
+          "h3": null,
+          "incident_name": "Incident 2 — Invalid Timestamp",
+          "text": "# Incident 2 — Invalid Timestamp\n\n## Symptoms\n\nA validation task failed because a timestamp field contained a value that could not be parsed as a datetime.\n\nHistorical pattern:\n\n```text\nexpected:\nvalid datetime value\n\nobserved:\nnon-datetime string\n```\n\nThe pipeline reported an invalid timestamp or parsing failure.\n\n---\n\n## Root Cause\n\nThe upstream source produced an invalid timestamp representation.\n\nThe failure was traced to a serialization or formatting problem before the data reached the validation stage.\n\nThe invalid value did not represent an intended timestamp format change.\n\nIt was malformed input.\n\n---\n\n## Evidence\n\nRelevant evidence included:\n\n* the validation task failed on timestamp parsing\n* most records contained valid timestamp values\n* a subset of records contained non-datetime strings\n* the invalid values were already present in the source input\n* the declared contract still matched the intended timestamp format\n\nThe fact that valid and invalid representations were mixed within the same dataset suggested malformed records rather than coordinated schema evolution.\n\n---\n\n## Resolution\n\nThe upstream timestamp generation or serialization logic was corrected.\n\nDepending on the available authoritative data, affected records could then be:\n\n* regenerated\n* repaired\n* reprocessed\n\nThe pipeline was rerun after valid timestamp values were restored.\n\n---\n\n## Lessons\n\nAn invalid timestamp can represent several different failure patterns.\n\nFor example:\n\n```text\nsmall number of arbitrary invalid strings\n```\n\nmay indicate malformed records.\n\nIn contrast:\n\n```text\nall timestamps changed consistently to a new format\n```\n\nmay indicate intentional schema or format evolution.\n\nThe distribution of invalid values is therefore important evidence.\n\nDo not automatically modify timestamp parsing rules until the intended format is known.\n\n---",
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "score": 0.780773937702179,
+          "chunk_id": "chunk_17cabf1fb53d3f80",
+          "source": "knowledge/incidents/historical_incidents.md",
+          "document_type": "historical_incident",
+          "h1": "Retrieval Guidance",
+          "h2": null,
+          "h3": "Invalid Timestamp",
+          "incident_name": null,
+          "text": "# Retrieval Guidance\n### Invalid Timestamp\n\nRelevant to queries involving:\n\n* invalid datetime\n* timestamp parsing\n* malformed date\n* serialization problem\n* mixed timestamp formats",
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "score": 0.7416160106658936,
+          "chunk_id": "chunk_2868ce85c3b21d63",
+          "source": "knowledge/runbooks/data_quality_failure.md",
+          "document_type": "runbook",
+          "h1": "Data Quality Failure Runbook",
+          "h2": "Special Case — Invalid Timestamp",
+          "h3": null,
+          "incident_name": null,
+          "text": "# Data Quality Failure Runbook\n## Special Case — Invalid Timestamp\n\nAn invalid timestamp may indicate:\n\n* malformed input\n* upstream formatting problem\n* mixed timestamp formats\n* source serialization bug\n* intentional format change\n* parser that no longer matches the intended format\n\nInspect the exact invalid values.\n\nFor example:\n\n```text\nmostly valid timestamps\n+\none arbitrary string\n```\n\nsuggests a different failure pattern from:\n\n```text\nevery timestamp changed to a new consistent format\n```\n\nThe first may indicate malformed records.\n\nThe second may indicate schema or format evolution.\n\n---",
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "score": 0.7043240070343018,
+          "chunk_id": "chunk_5a6cd41d6261a596",
+          "source": "knowledge/runbooks/schema_drift.md",
+          "document_type": "runbook",
+          "h1": "Schema Drift Runbook",
+          "h2": "Typical Symptoms",
+          "h3": "Format Change",
+          "incident_name": null,
+          "text": "# Schema Drift Runbook\n## Typical Symptoms\n### Format Change\n\nA value may retain the same logical meaning but change representation.\n\nExamples include:\n\n```text\n2026-09-15\n```\n\nchanging to:\n\n```text\n09/15/2026\n```\n\nor:\n\n```text\n2026-09-15T13:30:00Z\n```\n\nchanging to another timestamp representation.\n\nPossible causes include:\n\n* serialization changes\n* localization changes\n* producer library changes\n* schema evolution\n* malformed upstream data\n\nA format change may cause parsing failures even when the underlying logical type appears unchanged.\n\n---",
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "score": 0.7038599848747253,
+          "chunk_id": "chunk_02aee679e6305451",
+          "source": "knowledge/incidents/historical_incidents.md",
+          "document_type": "historical_incident",
+          "h1": "Retrieval Guidance",
+          "h2": null,
+          "h3": "Identifier Datatype Change",
+          "incident_name": null,
+          "text": "# Retrieval Guidance\n### Identifier Datatype Change\n\nRelevant to queries involving:\n\n* datatype mismatch\n* schema drift\n* identifier format change\n* integer-to-string change\n* upstream schema evolution",
+          "relevant": false
+        }
+      ],
+      "metrics": {
+        "first_relevant_rank": 1,
+        "hit_at_1": 1,
+        "hit_at_3": 1,
+        "hit_at_5": 1,
+        "rr_at_5": 1.0,
+        "precision_at_5": 0.2
+      },
+      "elapsed_seconds": 0.519
+    },
+    {
+      "id": "incident_null",
+      "group": "new",
+      "category": "incident",
+      "query": "Find the past case where a previously populated field stopped being filled and the nullability threshold was kept unchanged.",
+      "relevant_sections": [
+        {
+          "source": "knowledge/incidents/historical_incidents.md",
+          "incident_name": "Incident 3 — Null-Rate Spike"
+        }
+      ],
+      "status": "OK",
+      "ranking": [
+        {
+          "rank": 1,
+          "score": 0.7979018092155457,
+          "chunk_id": "chunk_0c4cbc7b9099d9bb",
+          "source": "knowledge/incidents/historical_incidents.md",
+          "document_type": "historical_incident",
+          "h1": "Incident 3 — Null-Rate Spike",
+          "h2": null,
+          "h3": null,
+          "incident_name": "Incident 3 — Null-Rate Spike",
+          "text": "# Incident 3 — Null-Rate Spike\n\n## Symptoms\n\nA field that was normally populated suddenly contained a much larger proportion of null values.\n\nThe validation task reported:\n\n```text\nnull rate exceeds configured threshold\n```\n\nThe field still existed and its general schema had not changed.\n\nThe problem was a change in data completeness.\n\n---\n\n## Root Cause\n\nThe upstream data source experienced a data-quality regression that caused the field to stop being populated for a significant portion of records.\n\nThe issue was not caused by an intentionally relaxed nullability requirement.\n\nThe existing contract still represented the intended data-quality expectation.\n\n---\n\n## Evidence\n\nRelevant evidence included:\n\n* the current null rate exceeded the configured threshold\n* the affected field existed in the input\n* a large portion of records contained null values\n* previous or expected behavior indicated the field should normally be populated\n* the contract still required a lower null rate\n* the issue appeared in the current input rather than being introduced by downstream loading\n\nThe size of the increase indicated a systematic problem rather than a few isolated incomplete records.\n\n---\n\n## Resolution\n\nThe upstream source responsible for populating the field was investigated and corrected.\n\nAffected data was regenerated or reprocessed when possible.\n\nThe configured null threshold was **not** automatically increased.\n\nThe threshold would only be changed if the intended business or data-quality requirement had genuinely changed.\n\n---\n\n## Lessons\n\nA threshold violation is a symptom.\n\nIt does not automatically identify the upstream component responsible.\n\nUseful investigation questions include:\n\n* How many rows are affected?\n* Which columns are affected?\n* Did related fields become null at the same time?\n* Is the issue isolated or widespread?\n* Did an upstream enrichment or extraction process fail?\n\nA sudden null-rate increase should generally trigger investigation before threshold modification.\n\nDo not relax a threshold merely because current data violates it.\n\n---",
+          "relevant": true
+        },
+        {
+          "rank": 2,
+          "score": 0.7677218914031982,
+          "chunk_id": "chunk_29beb782ccf15acf",
+          "source": "knowledge/incidents/historical_incidents.md",
+          "document_type": "historical_incident",
+          "h1": "Retrieval Guidance",
+          "h2": null,
+          "h3": "Null-Rate Spike",
+          "incident_name": null,
+          "text": "# Retrieval Guidance\n### Null-Rate Spike\n\nRelevant to queries involving:\n\n* missing data\n* unexpected nulls\n* null threshold\n* completeness regression\n* failed enrichment",
+          "relevant": false
+        },
+        {
+          "rank": 3,
+          "score": 0.7424856424331665,
+          "chunk_id": "chunk_c801c9eff14b60cb",
+          "source": "knowledge/runbooks/schema_drift.md",
+          "document_type": "runbook",
+          "h1": "Schema Drift Runbook",
+          "h2": "Typical Symptoms",
+          "h3": "Nullability Change",
+          "incident_name": null,
+          "text": "# Schema Drift Runbook\n## Typical Symptoms\n### Nullability Change\n\nA field previously expected to be populated may begin containing null values.\n\nPossible causes include:\n\n* upstream source stopped providing the field\n* field became optional\n* transformation logic changed\n* incomplete records are entering the pipeline\n* contract requirements changed\n\nA nullability mismatch overlaps with data-quality failures.\n\nUse schema reasoning to determine whether nulls are now structurally allowed. Use data-quality investigation to determine how often they occur and which records are affected.\n\n---",
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "score": 0.727134644985199,
+          "chunk_id": "chunk_b6c5154876b3ef71",
+          "source": "knowledge/runbooks/data_quality_failure.md",
+          "document_type": "runbook",
+          "h1": "Data Quality Failure Runbook",
+          "h2": "Special Case — Null-Rate Spike",
+          "h3": null,
+          "incident_name": null,
+          "text": "# Data Quality Failure Runbook\n## Special Case — Null-Rate Spike\n\nA null-rate spike should be investigated as a distribution change, not merely as individual missing values.\n\nUseful evidence includes:\n\n```text\nprevious or expected behavior\n```\n\ncompared with:\n\n```text\ncurrent observed null rate\n```\n\nInvestigate:\n\n* number of null rows\n* percentage of affected rows\n* which columns changed\n* whether related fields changed together\n* whether a particular source subset is affected\n\nPossible interpretations include:\n\n```text\nupstream regression\n```\n\n```text\nfailed enrichment\n```\n\n```text\npartial extraction\n```\n\n```text\nintentional change in field availability\n```\n\nDo not automatically raise the allowed null threshold.\n\nA threshold should change only when the intended data-quality expectation changes.\n\n---",
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "score": 0.7109651565551758,
+          "chunk_id": "chunk_a2614bed7a5bd08c",
+          "source": "knowledge/runbooks/data_quality_failure.md",
+          "document_type": "runbook",
+          "h1": "Data Quality Failure Runbook",
+          "h2": "Common Symptoms",
+          "h3": "Null-Rate Spike",
+          "incident_name": null,
+          "text": "# Data Quality Failure Runbook\n## Common Symptoms\n### Null-Rate Spike\n\nTypical errors include:\n\n```text\nnull rate exceeds configured threshold\n```\n\nor:\n\n```text\ntoo many missing values\n```\n\nPossible causes include:\n\n* upstream producer stopped populating a field\n* source extraction failed partially\n* upstream transformation introduced nulls\n* data mapping failed\n* new source records legitimately omit the field\n* contract expectations are outdated\n\nA null spike may affect:\n\n* one column\n* several related columns\n* a subset of rows\n* most or all records\n\nThe scale and distribution of the nulls are important evidence.\n\n---",
+          "relevant": false
+        }
+      ],
+      "metrics": {
+        "first_relevant_rank": 1,
+        "hit_at_1": 1,
+        "hit_at_3": 1,
+        "hit_at_5": 1,
+        "rr_at_5": 1.0,
+        "precision_at_5": 0.2
+      },
+      "elapsed_seconds": 0.524
+    },
+    {
+      "id": "incident_duplicate",
+      "group": "new",
+      "category": "incident",
+      "query": "Which past incident investigated retries or non-idempotent processing and checked whether repeated identifiers were legitimate?",
+      "relevant_sections": [
+        {
+          "source": "knowledge/incidents/historical_incidents.md",
+          "incident_name": "Incident 4 — Duplicate Identifier"
+        }
+      ],
+      "status": "OK",
+      "ranking": [
+        {
+          "rank": 1,
+          "score": 0.8360487818717957,
+          "chunk_id": "chunk_038c93da159ace9a",
+          "source": "knowledge/incidents/historical_incidents.md",
+          "document_type": "historical_incident",
+          "h1": "Retrieval Guidance",
+          "h2": null,
+          "h3": "Duplicate Identifier",
+          "incident_name": null,
+          "text": "# Retrieval Guidance\n### Duplicate Identifier\n\nRelevant to queries involving:\n\n* duplicate records\n* uniqueness violation\n* repeated ingestion\n* retry behavior\n* deduplication failure",
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "score": 0.8273942470550537,
+          "chunk_id": "chunk_e632ca093776f336",
+          "source": "knowledge/incidents/historical_incidents.md",
+          "document_type": "historical_incident",
+          "h1": "Incident 4 — Duplicate Identifier",
+          "h2": null,
+          "h3": null,
+          "incident_name": "Incident 4 — Duplicate Identifier",
+          "text": "# Incident 4 — Duplicate Identifier\n\n## Symptoms\n\nA validation task detected repeated values in a field declared to be unique.\n\nHistorical symptom:\n\n```text\nduplicate identifier detected\n```\n\nMultiple records shared the same identifier.\n\n---\n\n## Root Cause\n\nThe incident was consistent with repeated upstream generation or processing.\n\nPossible contributing mechanisms included:\n\n* upstream retries\n* duplicate event generation\n* overlapping ingestion\n* failed deduplication\n* non-idempotent processing\n\nThe important investigation question was whether repeated identifiers genuinely represented invalid duplicates.\n\n---\n\n## Evidence\n\nRelevant evidence included:\n\n* uniqueness validation failed\n* repeated identifier values were present in the current dataset\n* multiple records were associated with the same identifier\n* the current contract declared the field unique\n\nFurther inspection was needed to determine whether the duplicated records were:\n\n```text\nidentical repeated records\n```\n\nor:\n\n```text\ndifferent records sharing the same identifier\n```\n\nThat distinction affected the final remediation.\n\n---\n\n## Resolution\n\nThe pipeline did not automatically delete repeated records.\n\nFirst, the uniqueness requirement was confirmed against intended business semantics.\n\nWhen the records were confirmed to be invalid duplicates, remediation could include:\n\n* correcting upstream retry behavior\n* restoring idempotent generation\n* correcting repeated ingestion\n* repairing deduplication logic\n* removing invalid duplicate records according to business rules\n\nIf repeated identifiers were found to be legitimate, the contract itself required review instead.\n\n---\n\n## Lessons\n\nA duplicate identifier is evidence of a uniqueness-contract violation.\n\nIt does not automatically prove that records should be removed.\n\nBefore deduplicating, determine:\n\n* what defines a logical record\n* whether repeated identifiers are allowed\n* whether duplicate records are identical\n* whether retries or reprocessing occurred\n* whether the uniqueness rule is still valid\n\nDeduplication without business context may destroy legitimate data.\n\n---",
+          "relevant": true
+        },
+        {
+          "rank": 3,
+          "score": 0.8120131492614746,
+          "chunk_id": "chunk_285b4ede161892d9",
+          "source": "knowledge/incidents/historical_incidents.md",
+          "document_type": "historical_incident",
+          "h1": "Using Historical Incidents During Diagnosis",
+          "h2": "Bad Use of Historical Data-Quality Knowledge",
+          "h3": null,
+          "incident_name": null,
+          "text": "# Using Historical Incidents During Diagnosis\n## Bad Use of Historical Data-Quality Knowledge\n\nCurrent evidence:\n\n```text\nduplicate identifier detected\n```\n\nHistorical incident:\n\n```text\nprevious incident was caused by retry behavior\n```\n\nBad reasoning:\n\n```text\ncurrent incident must also be caused by retries\n```\n\nOther causes remain possible until supported by current evidence.\n\n---",
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "score": 0.7857350707054138,
+          "chunk_id": "chunk_61a8b117342976ed",
+          "source": "knowledge/incidents/historical_incidents.md",
+          "document_type": "historical_incident",
+          "h1": "Using Historical Incidents During Diagnosis",
+          "h2": "Good Use of Historical Data-Quality Knowledge",
+          "h3": null,
+          "incident_name": null,
+          "text": "# Using Historical Incidents During Diagnosis\n## Good Use of Historical Data-Quality Knowledge\n\nCurrent evidence:\n\n```text\nduplicate identifier detected\n```\n\nHistorical incident:\n\n```text\nprevious duplicate incident was caused by retry behavior\n```\n\nGood reasoning:\n\n```text\ninvestigate retries or repeated ingestion as one hypothesis\n```\n\nThen inspect the current records and execution history.\n\n---",
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "score": 0.7840128540992737,
+          "chunk_id": "chunk_46848a24d6469dcd",
+          "source": "knowledge/incidents/historical_incidents.md",
+          "document_type": "historical_incident",
+          "h1": "Incident 1 — Identifier Datatype Change",
+          "h2": null,
+          "h3": null,
+          "incident_name": "Incident 1 — Identifier Datatype Change",
+          "text": "# Incident 1 — Identifier Datatype Change\n\n## Symptoms\n\nA pipeline validation task failed because an identifier field no longer matched its declared datatype.\n\nHistorical pattern:\n\n```text\nExpected representation:\ninteger-like identifier\n\nObserved representation:\nprefixed string identifier\n```\n\nExample conceptual change:\n\n```text\n12345\n```\n\nbecame:\n\n```text\nID-12345\n```\n\nThe validation layer reported a datatype or contract mismatch.\n\n---\n\n## Root Cause\n\nThe upstream producer changed the identifier representation.\n\nThe downstream data contract and pipeline expectations still described the previous integer representation.\n\nThe incident represented schema drift between:\n\n```text\nupstream producer\n        ↓\ndeclared contract\n        ↓\ndownstream pipeline\n```\n\nThe important distinction was whether the upstream change was accidental or intentional.\n\n---\n\n## Evidence\n\nRelevant evidence included:\n\n* the failing validation task reported a datatype mismatch\n* current input values consistently used the new prefixed string representation\n* the declared contract still expected an integer representation\n* downstream components had not yet been updated for the new representation\n\nThe consistency of the new representation across the dataset suggested a producer-level change rather than a small number of malformed records.\n\n---\n\n## Resolution\n\nTwo possible resolution paths were identified.\n\n### If the change was unintended\n\nRestore the upstream producer to the expected identifier representation.\n\nThen:\n\n* regenerate affected data when appropriate\n* rerun validation\n* confirm downstream compatibility\n\n### If the change was intentional\n\nTreat the incident as coordinated schema evolution.\n\nRequired changes may include:\n\n* update the dataset contract\n* update transformation logic\n* update downstream storage schema when necessary\n* update downstream consumers\n* validate the migration end to end\n\n---\n\n## Lessons\n\nA datatype mismatch does not automatically prove that incoming data is wrong.\n\nA systematic representation change may indicate schema evolution.\n\nThe reusable investigation pattern is:\n\n```text\nobserve datatype mismatch\n        ↓\ninspect actual values\n        ↓\ncompare against current contract\n        ↓\ndetermine whether change is isolated or systematic\n        ↓\ndetermine whether change was intentional\n```\n\nDo not change validation rules solely to make the pipeline pass.\n\n---",
+          "relevant": false
+        }
+      ],
+      "metrics": {
+        "first_relevant_rank": 2,
+        "hit_at_1": 0,
+        "hit_at_3": 1,
+        "hit_at_5": 1,
+        "rr_at_5": 0.5,
+        "precision_at_5": 0.2
+      },
+      "elapsed_seconds": 0.527
+    },
+    {
+      "id": "incident_network",
+      "group": "new",
+      "category": "incident",
+      "query": "Find the previous case where a running database was unreachable because a container used a host-side connection address.",
+      "relevant_sections": [
+        {
+          "source": "knowledge/incidents/historical_incidents.md",
+          "incident_name": "Incident 5 — Database Connection Addressing Problem"
+        }
+      ],
+      "status": "OK",
+      "ranking": [
+        {
+          "rank": 1,
+          "score": 0.813491940498352,
+          "chunk_id": "chunk_94a03ada0c77ed46",
+          "source": "knowledge/incidents/historical_incidents.md",
+          "document_type": "historical_incident",
+          "h1": "Retrieval Guidance",
+          "h2": null,
+          "h3": "Database Connection Addressing Problem",
+          "incident_name": null,
+          "text": "# Retrieval Guidance\n### Database Connection Addressing Problem\n\nRelevant to queries involving:\n\n* connection refused\n* PostgreSQL connectivity\n* Docker networking\n* host vs container address\n* container-to-container communication\n\nRetrieved incidents should be used as investigation context, not as direct proof of the current root cause.\n\n---",
+          "relevant": false
+        },
+        {
+          "rank": 2,
+          "score": 0.7956668138504028,
+          "chunk_id": "chunk_8328a707c5c10443",
+          "source": "knowledge/incidents/historical_incidents.md",
+          "document_type": "historical_incident",
+          "h1": "Incident 5 — Database Connection Addressing Problem",
+          "h2": null,
+          "h3": null,
+          "incident_name": "Incident 5 — Database Connection Addressing Problem",
+          "text": "# Incident 5 — Database Connection Addressing Problem\n\n## Symptoms\n\nA pipeline task failed while attempting to connect to PostgreSQL.\n\nThe runtime error included:\n\n```text\nconnection refused\n```\n\nThe database service itself was available.\n\n---\n\n## Root Cause\n\nThe application was running inside a container but attempted to connect using a database address intended for host-side access.\n\nThe address was valid from one network context but not from the application's current container network context.\n\nThe incident was therefore caused by host-versus-container addressing confusion.\n\nConceptually:\n\n```text\naddress valid from host\n        ≠\naddress valid from container network\n```\n\n---\n\n## Evidence\n\nRelevant evidence included:\n\n* the task log reported a connection failure\n* the database service was running\n* the application executed inside a container\n* the configured database address corresponded to host-side access\n* the failing container could not reach PostgreSQL through that address\n* the deployment provided a different address appropriate for container-to-container communication\n\nThe failure occurred before successful authentication.\n\nTherefore, incorrect credentials were not the primary explanation.\n\n---\n\n## Resolution\n\nThe application connection configuration was updated to use the database address appropriate for that deployment's container network.\n\nThe exact address came from that deployment's environment configuration.\n\nThe pipeline was then able to establish the expected connection.\n\n---\n\n## Lessons\n\nApplications running on the host and applications running inside containers may require different connection addresses.\n\nA reusable networking principle is:\n\n```text\nhost-to-container communication\nmay use host-accessible published ports\n```\n\nwhile:\n\n```text\ncontainer-to-container communication\nmay use service-visible names and internal ports\n```\n\nThese are general patterns, not fixed configuration values.\n\nWhen a connection failure occurs:\n\n```text\ndetermine where the client is running\n        ↓\nretrieve current environment configuration\n        ↓\ndetermine where the database is running\n        ↓\nverify the address from the client's network context\n```\n\nDo not copy the hostname or port from this historical incident into a current diagnosis.\n\n---",
+          "relevant": true
+        },
+        {
+          "rank": 3,
+          "score": 0.7894154787063599,
+          "chunk_id": "chunk_73222885dee8258b",
+          "source": "knowledge/incidents/historical_incidents.md",
+          "document_type": "historical_incident",
+          "h1": "Using Historical Incidents During Diagnosis",
+          "h2": "Good Use of Historical Knowledge",
+          "h3": null,
+          "incident_name": null,
+          "text": "# Using Historical Incidents During Diagnosis\n## Good Use of Historical Knowledge\n\nCurrent evidence:\n\n```text\ndatabase connection refused\n```\n\nHistorical incident:\n\n```text\na container previously used a host-side database address\n```\n\nGood reasoning:\n\n```text\nhost/container network addressing is a possible category\n```\n\nThen inspect:\n\n* current execution environment\n* current configured hostname\n* current configured port\n* current database availability\n* current network reachability\n\n---",
+          "relevant": false
+        },
+        {
+          "rank": 4,
+          "score": 0.7789020538330078,
+          "chunk_id": "chunk_2a8c0bdba7f698ce",
+          "source": "knowledge/runbooks/postgres_connection_failure.md",
+          "document_type": "runbook",
+          "h1": "PostgreSQL Connection Failure Runbook",
+          "h2": "Common Root-Cause Categories",
+          "h3": "Container Networking Confusion",
+          "incident_name": null,
+          "text": "# PostgreSQL Connection Failure Runbook\n## Common Root-Cause Categories\n### Container Networking Confusion\n\nApplications running on the host and applications running inside containers may require different database addresses.\n\nA database address is meaningful only from a particular network context.\n\n#### Container-to-Container Communication\n\nWhen an application and PostgreSQL run in containers on the same managed network, communication commonly uses:\n\n```text\nservice name + container port\n```\n\nThe published host port may not be the correct address for container-to-container communication.\n\n#### Host-to-Container Communication\n\nWhen an application runs directly on the host and PostgreSQL runs inside a container, communication commonly uses:\n\n```text\nhost-accessible address + published host port\n```\n\nThe container's internal service name may not be resolvable from the host.\n\nThese are general networking patterns, not fixed deployment rules.\n\n**Always retrieve the current environment configuration before recommending a specific hostname or port.**\n\n---",
+          "relevant": false
+        },
+        {
+          "rank": 5,
+          "score": 0.748818576335907,
+          "chunk_id": "chunk_ed080574afc3381c",
+          "source": "knowledge/runbooks/postgres_connection_failure.md",
+          "document_type": "runbook",
+          "h1": "PostgreSQL Connection Failure Runbook",
+          "h2": "Important Cautions",
+          "h3": "Historical Configuration Is Not Current Configuration",
+          "incident_name": null,
+          "text": "# PostgreSQL Connection Failure Runbook\n## Important Cautions\n### Historical Configuration Is Not Current Configuration\n\nHistorical incidents may demonstrate useful failure patterns such as:\n\n```text\na container used an address intended for host-side access\n```\n\nThe reusable knowledge is the pattern:\n\n```text\nhost-side and container-side database addresses may differ\n```\n\nThe reusable knowledge is **not** the historical hostname or port.\n\nCurrent connection values must always be retrieved from the current deployment configuration.\n\n---",
+          "relevant": false
+        }
+      ],
+      "metrics": {
+        "first_relevant_rank": 2,
+        "hit_at_1": 0,
+        "hit_at_3": 1,
+        "hit_at_5": 1,
+        "rr_at_5": 0.5,
+        "precision_at_5": 0.2
+      },
+      "elapsed_seconds": 0.523
+    }
+  ]
+}
