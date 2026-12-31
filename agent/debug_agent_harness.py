@@ -18,6 +18,7 @@ def main():
     start = sub.add_parser("start", help="Investigate a specific DAG run")
     start.add_argument("dataset")
     start.add_argument("--run-id", required=True)
+    start.add_argument("--session-id", help=argparse.SUPPRESS)
     start.add_argument("--question")
     start.add_argument("--no-rag", action="store_true")
     start.add_argument("--output", type=Path)
@@ -62,7 +63,8 @@ def main():
                                  compact_after_rounds=args.compact_after_rounds,
                                  max_goal_redirects=args.max_goal_redirects)
             question = build_debug_question(args.dataset, args.question, args.run_id)
-            result = agent.start(question, args.dataset, args.run_id, enable_rag=not args.no_rag)
+            result = agent.start(question, args.dataset, args.run_id, enable_rag=not args.no_rag,
+                                 session_id=args.session_id)
         else:
             state = store.load(args.session_id)
             agent = HarnessAgent(store=store, model=state.model)

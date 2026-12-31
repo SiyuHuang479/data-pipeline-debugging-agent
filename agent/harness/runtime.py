@@ -131,13 +131,15 @@ class HarnessAgent(ManualAgent):
                                 "tools": [t.__name__ for t in tools]})
         return config, base, prompt, tools, identity
 
-    def start(self, question, dataset, run_id, *, enable_rag=True, live=True):
+    def start(self, question, dataset, run_id, *, enable_rag=True, live=True, session_id=None):
         if not isinstance(run_id, str) or not run_id.strip():
             raise ValueError("Persistent investigations require an explicit --run-id.")
         if not isinstance(question, str) or not question.strip():
             raise ValueError("Question must be nonempty.")
         setup = self._setup(dataset, run_id, enable_rag, advanced=self.advanced)
-        state = AgentState(dataset=dataset, run_id=run_id, question=question,
+        # Dashboard may reserve a validated UUID before launching the CLI worker.
+        identity = {"session_id": session_id} if session_id is not None else {}
+        state = AgentState(**identity, dataset=dataset, run_id=run_id, question=question,
                            model=self.model, rag_enabled=enable_rag,
                            setup_fingerprint=setup[-1], input_fingerprint=input_version(setup[0]),
                            max_steps=self.max_steps, max_tool_requests=self.max_tool_requests,

@@ -1,0 +1,4 @@
+# Optional local dashboard dependencies; install alongside requirements.txt.
+fastapi>=0.115,<1
+uvicorn>=0.34,<1
+httpx>=0.28,<1
