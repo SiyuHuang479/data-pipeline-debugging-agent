@@ -50,6 +50,23 @@ class GraderTests(unittest.TestCase):
         self.assertFalse(grade_diagnosis(CASE, RUN, root, [OBS])["passed"])
         self.assertNotIn("duplicate", root["evidence_text"])
 
+    def test_cited_current_root_cause_is_not_discarded(self):
+        # AFC may append citations to its valid current-run root cause.
+        answer = TEXT.replace("duplicate order_id values.\n", 
+                              "duplicate order_id values [KB:chunk_a] [KB:chunk_b].\n", 1)
+        normalized = normalize_afc(answer)
+        self.assertIn("duplicate order_id", normalized["root_cause"])
+        self.assertNotIn("[KB:", normalized["root_cause"])
+        self.assertTrue(grade_diagnosis(CASE, RUN, normalized, [OBS])["passed"])
+        self.assertFalse(grade_diagnosis(CASE, RUN, normalized, [])["passed"])
+
+    def test_citation_without_diagnosis_is_not_a_root_cause(self):
+        normalized = normalize_afc("Root Cause\n[KB:chunk_a]\nEvidence\n"
+                                   "Historical duplicate order_id [KB:chunk_b]\n"
+                                   "Recommended Action\nFix duplicates.")
+        self.assertEqual(normalized["status"], "missing_root_cause")
+        self.assertFalse(grade_diagnosis(CASE, RUN, normalized, [OBS])["passed"])
+
     def test_exact_run_and_runtime_only(self):
         for wrong in (
             {**OBS, "tool_name": "tool_search_knowledge"},

@@ -33,13 +33,18 @@ def normalize_afc(text: str) -> dict[str, Any]:
                 sections[current].append(match.group(2))
         elif current:
             sections[current].append(line)
-    # Exclude lines that explicitly cite KB. They may describe past incidents.
+    # Root cause is the agent's claim, not proof. Remove citation markers,
+    # not the whole claim: a correct diagnosis can include a KB citation.
+    # grade_diagnosis still independently requires exact-run tool log support.
+    raw_root = "\n".join(sections.get("root cause", []))
+    root_cause = re.sub(r"\[\s*KB:[^\]\r\n]*\]", "", raw_root, flags=re.I).strip()
+    # Do not count KB-citing evidence lines as runtime evidence text.
     def section(*names):
         return "\n".join(line for name in names for line in sections.get(name, [])
                          if not KB_REFERENCE.search(line)).strip()
     return {
-        "status": "diagnosed" if section("root cause") else "missing_root_cause",
-        "root_cause": section("root cause"),
+        "status": "diagnosed" if root_cause else "missing_root_cause",
+        "root_cause": root_cause,
         "evidence_text": section("evidence", "runtime evidence"),
         "format_complete": bool({"root cause", "evidence"} <= sections.keys()
                                 and {"recommended action", "recommended actions"} & sections.keys()),
