@@ -106,6 +106,13 @@ class AgentState(BaseModel):
     goal_feedback: str = ""
     context_stats: dict = Field(default_factory=dict)
 
+    # Optional V4 fields default off for pre-V4 sessions. The retrieved snapshot
+    # survives resume even if the historical memory is later archived.
+    memory_enabled: bool = False
+    memory_retrieved: bool = False
+    related_incidents: list[dict] = Field(default_factory=list)
+    memory_presented_ids: list[str] = Field(default_factory=list)
+
     @property
     def advanced(self) -> bool:
         return self.runtime_version == ADVANCED_RUNTIME_VERSION

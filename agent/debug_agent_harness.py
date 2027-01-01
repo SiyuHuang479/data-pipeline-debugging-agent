@@ -21,6 +21,7 @@ def main():
     start.add_argument("--session-id", help=argparse.SUPPRESS)
     start.add_argument("--question")
     start.add_argument("--no-rag", action="store_true")
+    start.add_argument("--no-memory", action="store_true", help="Disable reviewed incident memory for this investigation")
     start.add_argument("--output", type=Path)
     start.add_argument("--max-model-attempts", type=int, default=30)
     start.add_argument("--context-budget-bytes", type=int, default=24000,
@@ -50,7 +51,9 @@ def main():
                               "task_plan": state.task_plan, "goal": state.goal_status,
                               "context": state.context_stats,
                               "goal_redirects": state.goal_redirects,
-                              "error": state.error, "events": store.events(state.session_id)},
+                              "error": state.error, "memory_enabled": state.memory_enabled,
+                              "related_incidents": state.related_incidents, "memory_presented_ids": state.memory_presented_ids,
+                              "events": store.events(state.session_id)},
                              indent=2, ensure_ascii=False))
             return
         # The API client is imported only for commands that need it.
@@ -64,7 +67,7 @@ def main():
                                  max_goal_redirects=args.max_goal_redirects)
             question = build_debug_question(args.dataset, args.question, args.run_id)
             result = agent.start(question, args.dataset, args.run_id, enable_rag=not args.no_rag,
-                                 session_id=args.session_id)
+                                 session_id=args.session_id, enable_memory=not args.no_memory)
         else:
             state = store.load(args.session_id)
             agent = HarnessAgent(store=store, model=state.model)

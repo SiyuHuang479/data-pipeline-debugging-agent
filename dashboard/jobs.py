@@ -67,7 +67,7 @@ class JobManager:
         self._jobs[session_id] = Job(session_id, dataset, run_id, proc, log_path, initial_revision=initial_revision)
         return session_id
 
-    def start(self, dataset, run_id, question=None, enable_rag=True):
+    def start(self, dataset, run_id, question=None, enable_rag=True, enable_memory=True):
         with self._lock:
             session_id = uuid.uuid4().hex
             args = ["start", dataset, "--run-id=" + run_id, "--session-id=" + session_id]
@@ -75,6 +75,8 @@ class JobManager:
                 args.append("--question=" + question)
             if not enable_rag:
                 args.append("--no-rag")
+            if not enable_memory:
+                args.append("--no-memory")
             self._spawn(session_id, dataset, run_id, args)
             return session_id
 

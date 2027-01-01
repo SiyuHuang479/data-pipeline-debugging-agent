@@ -8,5 +8,26 @@ export interface Evidence extends Observation { result?: unknown; error?: string
 export interface Chunk { chunk_id: string; title?: string; source?: string; heading_path?: string[]; text?: string; score?: number; document_type?: string; evidence_id: string }
 export interface Diagnosis { status: string; root_cause: string; runtime_evidence: { evidence_id: string; observation: string }[]; knowledge_guidance: {chunk_id: string; guidance: string}[]; recommended_actions: string[]; limitations: string[] }
 export interface Task { task_id: string; label: string; status: string; evidence_ids: string[] }
-export interface Detail extends Session { question?: string; rag_enabled?: boolean; worker_active: boolean; can_pause: boolean; can_resume: boolean; pause_requested: boolean; task_plan: Task[]; goal: { ready?: boolean; gaps?: string[] }; observations: Observation[]; knowledge: Chunk[]; diagnosis: Diagnosis | null; error: string | null }
+export interface Detail extends Session { question?: string; rag_enabled?: boolean; worker_active: boolean; can_pause: boolean; can_resume: boolean; pause_requested: boolean; task_plan: Task[]; goal: { ready?: boolean; gaps?: string[] }; observations: Observation[]; knowledge: Chunk[]; diagnosis: Diagnosis | null; error: string | null; memory_enabled?: boolean; memory_retrieval_status?: string; related_incidents?: RelatedIncident[]; memory_presented_ids?: string[] }
 export interface TraceEvent { seq: number; kind: string; elapsed_seconds: number; name?: string; status?: string; stage?: string; attempt?: number; error_type?: string; step?: number; seconds?: number; [key: string]: unknown }
+
+export interface IncidentRecord {
+  memory_id: string; source_session_id: string; dataset: string; run_id: string
+  title: string; symptoms: string; root_cause: string; lesson: string
+  evidence_ids: string[]; created_at: string; archived_at: string | null
+}
+export interface RelatedIncident {
+  memory_id: string; source_session_id: string; run_id: string
+  title: string; symptoms: string; root_cause: string; lesson: string
+  score: number; matched_terms: string[]
+}
+export interface RemediationPlan {
+  plan_id: string; source_session_id: string; dataset: string; dag_id: string; source_run_id: string
+  new_run_id: string; target_table: string; status: string; airflow_state: string | null
+  action: string; operator_note: string; impact: string; confirmation: string
+  created_at: string; expires_at: string; updated_at: string; approved_at?: string
+  message: string; current_contract_valid: boolean; input_sha256: string
+  config_sha256: string; dag_sha256: string; diagnosis_summary: string; recommended_actions: string[]
+  audit: {seq:number; event:string; created_at:string; detail:string}[]
+}
+export interface RemediationList {enabled: boolean; plans: RemediationPlan[]}

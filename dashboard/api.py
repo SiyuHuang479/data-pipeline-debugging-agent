@@ -26,6 +26,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "agent"))
 from harness.session_store import SessionConflict, SessionStore
 from harness.state import AgentState
+from harness.incident_memory import IncidentMemory, MemoryConflict
+from .remediation import RemediationService, RemediationError
 
 TERMINAL = {"paused", "completed", "failed", "interrupted"}
 LOCAL_ORIGINS = {f"http://{host}:{port}" for host in ("localhost", "127.0.0.1", "[::1]") for port in (5173, 8000)}
@@ -36,6 +38,24 @@ class StartRequest(BaseModel):
     run_id: str = Field(min_length=1, max_length=500)
     question: str | None = Field(default=None, max_length=4000)
     enable_rag: bool = True
+    enable_memory: bool = True
+
+
+class MemoryRequest(BaseModel):
+    title: str = Field(min_length=1, max_length=100)
+    symptoms: str = Field(min_length=1, max_length=400)
+    root_cause: str = Field(min_length=1, max_length=400)
+    lesson: str = Field(min_length=1, max_length=600)
+    reviewed: bool = False
+
+
+class PlanRequest(BaseModel):
+    operator_note: str = Field(min_length=1, max_length=600)
+
+
+class ApprovalRequest(BaseModel):
+    confirmation: str = Field(max_length=100)
+    replace_target: bool = False
 
 
 def metrics(s: AgentState):
@@ -55,11 +75,13 @@ def metrics(s: AgentState):
     }
 
 
-def create_app(*, store=None, catalog=None, jobs=None, root=ROOT):
+def create_app(*, store=None, catalog=None, jobs=None, root=ROOT, remediation=None):
     root = Path(root)
     store = store if store is not None else SessionStore(os.getenv("AGENT_RUNTIME_DB", str(root / ".agent_runtime/agent_runtime.db")))
     catalog = catalog if catalog is not None else AirflowCatalog(root)
     jobs = jobs if jobs is not None else JobManager(root, store)
+    memory = IncidentMemory(store)
+    remediation = remediation if remediation is not None else RemediationService(store, root)
 
     @asynccontextmanager
     async def lifespan(_app):
@@ -98,6 +120,7 @@ def create_app(*, store=None, catalog=None, jobs=None, root=ROOT):
                     "revision": 0, "worker_active": active, "can_pause": False, "can_resume": False,
                     "pause_requested": False, "metrics": {}, "task_plan": [], "goal": {},
                     "observations": [], "knowledge": [], "diagnosis": None,
+                    "memory_enabled": False, "memory_retrieval_status": "not_started", "related_incidents": [], "memory_presented_ids": [],
                     "error": None if active else "Worker exited before its first checkpoint. See the local web_logs directory."}
         status = s.status
         if s.status == "running" and not active:
@@ -126,7 +149,11 @@ def create_app(*, store=None, catalog=None, jobs=None, root=ROOT):
                 "can_resume": status in {"paused", "interrupted"} and not active,
                 "metrics": metrics(s), "task_plan": s.task_plan, "goal": s.goal_status,
                 "observations": observations, "knowledge": list(chunks.values()),
-                "diagnosis": s.diagnosis, "error": error}
+                "diagnosis": s.diagnosis, "error": error,
+                "memory_enabled": s.memory_enabled,
+                "memory_retrieval_status": next((e.get("status", "error") for e in reversed(s.events) if e.get("kind") == "memory_retrieval"), "not_started"),
+                "related_incidents": s.related_incidents,
+                "memory_presented_ids": s.memory_presented_ids}
 
     @app.get("/api/datasets")
     def datasets():
@@ -173,7 +200,7 @@ def create_app(*, store=None, catalog=None, jobs=None, root=ROOT):
         if not body.run_id.strip():
             raise HTTPException(422, "Run ID cannot be blank.")
         try:
-            session_id = jobs.start(body.dataset, body.run_id, (body.question or "").strip(), body.enable_rag)
+            session_id = jobs.start(body.dataset, body.run_id, (body.question or "").strip(), body.enable_rag, body.enable_memory)
         except JobConflict as exc:
             raise HTTPException(409, str(exc))
         except OSError:
@@ -241,6 +268,77 @@ def create_app(*, store=None, catalog=None, jobs=None, root=ROOT):
 
         return StreamingResponse(stream(), media_type="text/event-stream",
                                  headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+    # V4 writes are separate from the model's read-only tool registry.
+    def persisted_session(session_id):
+        valid_id(session_id)
+        try:
+            return store.load(session_id)
+        except KeyError:
+            raise HTTPException(404, "Session not found.")
+
+    @app.get("/api/incidents")
+    def incidents(dataset: str | None = None, include_archived: bool = False):
+        return memory.list(dataset, include_archived=include_archived)
+
+    @app.post("/api/sessions/{session_id}/memory", status_code=201)
+    def save_memory(session_id: str, body: MemoryRequest):
+        state = persisted_session(session_id)
+        try:
+            return memory.create(state, **body.model_dump())
+        except MemoryConflict as exc:
+            raise HTTPException(409, str(exc))
+
+    @app.post("/api/incidents/{memory_id}/archive")
+    def archive_memory(memory_id: str):
+        valid_id(memory_id)
+        try:
+            return memory.archive(memory_id)
+        except KeyError:
+            raise HTTPException(404, "Memory not found.")
+
+    @app.get("/api/remediation")
+    def remediation_list(session_id: str | None = None):
+        if session_id is not None:
+            valid_id(session_id)
+        return {"enabled": remediation.enabled, "plans": remediation.list(session_id)}
+
+    @app.post("/api/sessions/{session_id}/remediation", status_code=201)
+    def create_plan(session_id: str, body: PlanRequest):
+        state = persisted_session(session_id)
+        try:
+            return remediation.create(state, operator_note=body.operator_note)
+        except RemediationError as exc:
+            raise HTTPException(409, str(exc))
+
+    @app.get("/api/remediation/{plan_id}")
+    def get_plan(plan_id: str):
+        valid_id(plan_id)
+        try:
+            return remediation.get(plan_id)
+        except KeyError:
+            raise HTTPException(404, "Plan not found.")
+
+    def plan_action(plan_id, operation, **kwargs):
+        valid_id(plan_id)
+        try:
+            return operation(plan_id, **kwargs)
+        except KeyError:
+            raise HTTPException(404, "Plan or source session not found.")
+        except RemediationError as exc:
+            raise HTTPException(409, str(exc))
+
+    @app.post("/api/remediation/{plan_id}/approve")
+    def approve_plan(plan_id: str, body: ApprovalRequest):
+        return plan_action(plan_id, remediation.approve, **body.model_dump())
+
+    @app.post("/api/remediation/{plan_id}/reject")
+    def reject_plan(plan_id: str):
+        return plan_action(plan_id, remediation.cancel)
+
+    @app.post("/api/remediation/{plan_id}/refresh")
+    def refresh_plan(plan_id: str):
+        return plan_action(plan_id, remediation.refresh)
 
     # Development uses the Vite proxy. A production *local* build can be
     # served by the same HTTP origin, with no separate frontend process.
